@@ -51,6 +51,11 @@ pub fn closed() -> String {
 }
 /// Polls (about seconds) a client's window must be not responding in a row to count as hung.
 const HANG_POLLS: u32 = 30;
+/// Checks in a row (`crowd::EVERY_S` apart) that must find a client's server crowded before it
+/// is moved: one count over the line may be a moment's crowd.
+const CROWD_STRIKES: u32 = 2;
+/// How long a client must have been in its game before its server is checked.
+const CROWD_SETTLE_MS: i64 = 180_000;
 /// Polls a client's window must be not responding in a row for its limits to come off.
 const HANG_FREE_POLLS: u32 = 5;
 /// A log growing this long after its process went wasn't that process's last words ...
@@ -307,6 +312,11 @@ struct Entry {
     timed: bool,
     /// RoALT is closing it for that (`mark_restart`): its exit is recorded as `Timed`.
     timed_restart: bool,
+    /// Checks in a row that found its server crowded (`set_crowd`), and the server they were of.
+    crowd_strikes: u32,
+    crowd_job: Option<String>,
+    /// RoALT is closing it to move it off a crowded server: its exit is recorded as `Crowded`.
+    crowded_restart: bool,
     /// Unix ms the user started this run of the account: a rejoin or restart keeps it
     /// (`carry_session`), so "close after" counts the whole run.
     session_at: i64,
@@ -395,6 +405,9 @@ impl Entry {
             mem_restart: false,
             timed: false,
             timed_restart: false,
+            crowd_strikes: 0,
+            crowd_job: None,
+            crowded_restart: false,
             window_seen: false,
             log_warned: false,
             played: Played::default(),
@@ -419,6 +432,11 @@ impl Entry {
         self.mem_strikes >= MEM_STRIKES
     }
 
+    /// Its server was found crowded often enough in a row to move it (`set_crowd`).
+    fn crowded(&self) -> bool {
+        self.crowd_strikes >= CROWD_STRIKES && self.crowd_job.is_some() && self.crowd_job == self.inst.job_id
+    }
+
     /// Why it is worth launching again (`wants_rejoin`), or its memory (`Mem`) while it still
     /// runs with no problem note.
     fn stop_relaunch(&mut self) {
@@ -435,8 +453,10 @@ impl Entry {
             let runs = self.inst.state != InstanceState::Exited && self.inst.note.is_none();
             if runs && self.mem_high() {
                 Some(CrashKind::Mem)
+            } else if runs && self.timed {
+                Some(CrashKind::Timed)
             } else {
-                (runs && self.timed).then_some(CrashKind::Timed)
+                (runs && self.inst.state == InstanceState::InGame && self.crowded()).then_some(CrashKind::Crowded)
             }
         })
     }
@@ -637,6 +657,7 @@ impl Tracker {
         e.closing = true;
         e.mem_restart = cause == Some(CrashKind::Mem);
         e.timed_restart = cause == Some(CrashKind::Timed);
+        e.crowded_restart = cause == Some(CrashKind::Crowded);
         e.alive.then_some((e.inst.pid, e.start_time))
     }
 
@@ -705,6 +726,7 @@ impl Tracker {
             e.closing = false;
             e.mem_restart = false;
             e.timed_restart = false;
+            e.crowded_restart = false;
         }
     }
 
@@ -785,7 +807,7 @@ impl Tracker {
             // Taken while loading: the launch steps (tiny, minimize, mute, layout) skip it.
             e.window_seen = true;
             e.stop_relaunch();
-            (e.timed, e.mem_strikes) = (false, 0);
+            (e.timed, e.mem_strikes, e.crowd_strikes) = (false, 0, 0);
         }
         true
     }
@@ -1093,7 +1115,7 @@ impl Tracker {
     pub fn take_rejoins(&self) -> Vec<Rejoin> {
         let mut out = Vec::new();
         for e in self.entries().iter_mut() {
-            let trouble = e.hung() || e.mem_high() || e.timed || matches!(e.inst.state, InstanceState::Disconnected | InstanceState::Exited);
+            let trouble = e.hung() || e.mem_high() || e.timed || e.crowded() || matches!(e.inst.state, InstanceState::Disconnected | InstanceState::Exited);
             if !trouble {
                 // Reconnected, teleported or responding again: later trouble counts again, and
                 // an earlier "Gave up" no longer says anything about it.
@@ -1176,6 +1198,51 @@ impl Tracker {
         let after = i64::from(restart_h) * 3_600_000;
         for e in self.entries().iter_mut().filter(|e| !e.closing) {
             e.timed = restart_h > 0 && e.inst.state == InstanceState::InGame && now - e.inst.started_at >= after && !skip.contains(&e.inst.id);
+        }
+    }
+
+    /// The clients whose server `crowd::check` looks at: in a public server of the game they were
+    /// sent to for `CROWD_SETTLE_MS`, by a rule a crowded server goes against (`crowd::hop_mode`),
+    /// not being closed, relaunched, held or among the `skip` ids. With `now` (Unix ms).
+    pub fn crowd_candidates(&self, skip: &[String], now: i64) -> Vec<super::crowd::Candidate> {
+        self.entries()
+            .iter()
+            .filter(|e| !e.closing && e.relaunching.is_none() && !e.inst.held && e.inst.note.is_none() && !skip.contains(&e.inst.id))
+            .filter(|e| e.inst.state == InstanceState::InGame && e.in_game_at.is_some_and(|t| now - t >= CROWD_SETTLE_MS))
+            .filter_map(|e| {
+                let place_id = super::crowd::target_place(&e.inst.target)?;
+                super::crowd::hop_mode(&e.inst.target, e.spread)?;
+                let job_id = e.inst.job_id.clone().filter(|j| crate::launcher::target::is_uuid(j))?;
+                (e.inst.place_id == Some(place_id)).then(|| super::crowd::Candidate { id: e.inst.id.clone(), account_id: e.inst.account_id, place_id, job_id })
+            })
+            .collect()
+    }
+
+    /// What a `crowd::check` found: each (instance id, its server, crowded) counts a strike or
+    /// clears them; an unknown one (None) changes nothing. Empty: the setting is off, none stays due.
+    pub fn set_crowd(&self, found: &[(String, String, Option<bool>)]) {
+        let mut entries = self.entries();
+        if found.is_empty() {
+            entries.iter_mut().filter(|e| !e.closing).for_each(|e| e.crowd_strikes = 0);
+            return;
+        }
+        for (id, job, crowded) in found {
+            let Some(e) = entries.iter_mut().find(|e| e.inst.id == *id && !e.closing) else { continue };
+            if e.crowd_job.as_deref() != Some(job.as_str()) {
+                (e.crowd_job, e.crowd_strikes) = (Some(job.clone()), 0);
+            }
+            match crowded {
+                Some(true) => e.crowd_strikes += 1,
+                Some(false) => e.crowd_strikes = 0,
+                None => {}
+            }
+        }
+    }
+
+    /// Its server is no longer counted crowded: nowhere roomier was found to move it to.
+    pub fn set_crowd_clear(&self, id: &str) {
+        if let Some(e) = self.entries().iter_mut().find(|e| e.inst.id == id) {
+            e.crowd_strikes = 0;
         }
     }
 
@@ -1370,11 +1437,21 @@ impl Tracker {
                         let limit = |account| profiles.get(&account).and_then(|p| p.mem_restart_mb).unwrap_or(v.mem_restart_mb);
                         s.tracker.check_memory(&limit, !s.bulk.any_busy(), &mb);
                         // The timers: never the clients the user plays or has in front.
-                        if v.restart_every_h > 0 || v.close_after_h > 0 {
-                            let now = crate::commands::now_ms();
-                            let mut skip = s.tracker.free(&super::limits::played(&s), now);
+                        let skip = || {
+                            let mut skip = s.tracker.free(&super::limits::played(&s), crate::commands::now_ms());
                             let front = process::foreground_pid();
                             skip.extend(clients.iter().filter(|c| Some(c.1) == front).map(|c| c.0.clone()));
+                            skip
+                        };
+                        // Crowded servers: a look at the server lists every `crowd::EVERY_S`, off this thread.
+                        if v.crowd_hop_pct == 0 {
+                            s.tracker.set_crowd(&[]);
+                        } else if tick.is_multiple_of(super::crowd::EVERY_S) && !s.bulk.any_busy() {
+                            super::crowd::check(&handle, v.crowd_hop_pct, skip());
+                        }
+                        if v.restart_every_h > 0 || v.close_after_h > 0 {
+                            let now = crate::commands::now_ms();
+                            let skip = skip();
                             s.tracker.check_uptime(v.restart_every_h, now, &skip, s.bulk.any_busy());
                             for id in s.tracker.close_due(v.close_after_h, now, &skip) {
                                 log::info!("instance {id} closed: its run reached {} h", v.close_after_h);
@@ -1437,7 +1514,7 @@ impl Tracker {
                             log::warn!("could not record the end of instance {}: {e}", c.instance_id);
                         }
                         // RoALT closed that one itself, for its memory or its timer.
-                        if !matches!(c.kind, CrashKind::Mem | CrashKind::Timed) {
+                        if !matches!(c.kind, CrashKind::Mem | CrashKind::Timed | CrashKind::Crowded) {
                             let handle = handle.clone();
                             std::thread::spawn(move || {
                                 // Kept with the recorded end: the crash history words it.
@@ -1526,6 +1603,7 @@ impl Tracker {
             let had_game = old.in_game_at.is_some();
             (e.mem_strikes, e.mem_mb, e.mem_restart) = (old.mem_strikes, old.mem_mb, old.mem_restart);
             (e.timed, e.timed_restart, e.session_at) = (old.timed, old.timed_restart, old.session_at);
+            (e.crowd_strikes, e.crowd_job, e.crowded_restart) = (old.crowd_strikes, old.crowd_job.clone(), old.crowded_restart);
             // take_playtime may have handed its time out since (the exit flush): not counted twice.
             e.played = old.played.clone();
             if let Some(kind) = settle(e, now) {
@@ -1704,6 +1782,7 @@ fn ended(e: &Entry, kind: CrashKind, now: i64) -> Ended {
             CrashKind::Hang => Some(hung()),
             CrashKind::Mem => Some(tr!("Commit size reached {mb} MB", mb = e.mem_mb)),
             CrashKind::Timed => Some(tr!("Restarted on its timer after {hours} h", hours = (now - e.inst.started_at).max(0) / 3_600_000)),
+            CrashKind::Crowded => Some(tr!("Moved to another server: its server got crowded")),
             _ => e.facts.reason.clone(),
         },
         place_id: e.inst.place_id,
@@ -1961,6 +2040,7 @@ fn settle(e: &mut Entry, now: i64) -> Option<CrashKind> {
     let crash = match ended {
         true if e.closing && e.mem_restart => Some(CrashKind::Mem),
         true if e.closing && e.timed_restart => Some(CrashKind::Timed),
+        true if e.closing && e.crowded_restart => Some(CrashKind::Crowded),
         true => crash_kind(&e.facts, e.hung(), note.as_deref()),
         false => None,
     };
@@ -3204,6 +3284,48 @@ mod tests {
         assert_eq!(state(&t, &id).1, note("Closed"));
         let ended = t.take_crashes();
         assert_eq!((ended.len(), ended[0].kind, ended[0].reason.as_deref()), (1, CrashKind::Mem, Some("Commit size reached 5000 MB")));
+    }
+
+    #[test]
+    fn a_client_on_a_crowded_server_is_moved_after_two_checks() {
+        let dir = temp_dir();
+        let start = now_ms();
+        let (t, id, procs, _log) = in_game_client(&dir, start);
+        let job = "0d6c3f4e-5b2a-4c1d-9e8f-7a6b5c4d3e2f".to_owned();
+        assert!(t.crowd_candidates(&[], start + 60_000).is_empty(), "just got in");
+        let c = t.crowd_candidates(&[], start + CROWD_SETTLE_MS + 2_000);
+        assert_eq!(c.iter().map(|c| (c.id.as_str(), c.place_id, c.job_id.as_str())).collect::<Vec<_>>(), [(id.as_str(), 1818, job.as_str())]);
+        assert!(t.crowd_candidates(std::slice::from_ref(&id), start + CROWD_SETTLE_MS + 2_000).is_empty(), "skipped");
+        let seen = |v| [(id.clone(), job.clone(), v)];
+        t.set_crowd(&seen(Some(true)));
+        assert!(t.take_rejoins().is_empty(), "one count may be a moment's crowd");
+        t.set_crowd(&seen(None));
+        assert!(t.take_rejoins().is_empty(), "unknown changes nothing");
+        t.set_crowd(&seen(Some(true)));
+        assert_eq!(t.take_rejoins().iter().map(|r| r.cause).collect::<Vec<_>>(), [CrashKind::Crowded]);
+        // Emptied again, or the setting turned off: no longer wanted.
+        t.set_crowd(&seen(Some(false)));
+        assert!(!t.still_wants_rejoin(&id));
+        t.set_crowd(&seen(Some(true)));
+        t.set_crowd(&seen(Some(true)));
+        assert!(t.still_wants_rejoin(&id));
+        t.set_crowd(&[]);
+        assert!(!t.still_wants_rejoin(&id), "turned off");
+        // Counts of another server don't add up.
+        t.set_crowd(&seen(Some(true)));
+        t.set_crowd(&[(id.clone(), "11111111-1111-4111-8111-111111111111".into(), Some(true))]);
+        assert!(!t.still_wants_rejoin(&id));
+
+        // RoALT closes it: it ends as a move.
+        t.set_crowd(&seen(Some(true)));
+        t.set_crowd(&seen(Some(true)));
+        t.mark_restart(&id, Some(CrashKind::Crowded));
+        procs.set(&[]);
+        t.poll(Some(&dir), &procs, &user_of, start + CROWD_SETTLE_MS + 5_000);
+        let ended = t.take_crashes();
+        let mine: Vec<_> = ended.iter().filter(|e| e.instance_id == id).collect();
+        assert_eq!((mine.len(), mine[0].kind), (1, CrashKind::Crowded));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

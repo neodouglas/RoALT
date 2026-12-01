@@ -4163,6 +4163,12 @@ pub(crate) fn set_settings(app: &AppHandle, s: &App, patch: SettingsPatch) -> Re
             *to = h;
         }
     }
+    if let Some(p) = patch.crowd_hop_pct {
+        if p != 0 && !(50..=100).contains(&p) {
+            return Err(AppError::Invalid(tr!("The crowded server line must be off (0) or 50 to 100%.")));
+        }
+        v.crowd_hop_pct = p;
+    }
     if let Some(r) = patch.rolimons_values { v.rolimons_values = r }
     if let Some(c) = patch.clean_logs { v.clean_logs = c }
     if let Some(d) = patch.launch_delay_ms {

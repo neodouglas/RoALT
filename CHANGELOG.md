@@ -11,6 +11,11 @@ What changed in each RoALT release. Patch releases between these list their comm
   Claude Code or another AI app on this PC can launch, close and restart clients, read logs, and
   change settings, Roblox options and favourites. Off by default, 127.0.0.1 only, token required;
   cookies, passwords and the vault are never exposed. See [docs/MCP.md](docs/MCP.md).
+- **Change server when it gets crowded.** Settings › Launching › Recovery can move an account to
+  an emptier server once its server reaches a share of its seats (50-100%, off by default). It
+  applies to accounts sent to a game or spread by a batch with Most empty, Closest or Random; the
+  new server follows that rule and is under the line. RoALT reads the server list every 2 minutes,
+  only HTTP, and needs two crowded checks in a row before it moves anyone.
 
 ## 1.5.0 (2026-11-30)
 

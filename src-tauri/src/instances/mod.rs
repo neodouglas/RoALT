@@ -6,6 +6,7 @@ pub mod afk;
 pub(crate) mod audio;
 mod autopsy;
 mod capture;
+pub mod crowd;
 pub mod gpu;
 pub mod limits;
 pub mod logwatch;

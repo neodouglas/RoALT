@@ -7,6 +7,7 @@ export const CRASH_KINDS: Record<CrashKind, Key> = {
   hang: "launch.crash.hang",
   mem: "launch.crash.mem",
   timed: "launch.crash.timed",
+  crowded: "launch.crash.crowded",
 };
 
 /** What the autopsy made of a client that just ended (`Crash.verdict`). The other kinds say it themselves. */

@@ -122,6 +122,7 @@ fn enabled(v: &Settings, cause: CrashKind) -> bool {
         CrashKind::Crash | CrashKind::Hang => v.auto_restart_on_crash,
         CrashKind::Mem => v.mem_restart_mb > 0,
         CrashKind::Timed => v.restart_every_h > 0,
+        CrashKind::Crowded => v.crowd_hop_pct > 0,
     }
 }
 
@@ -223,8 +224,14 @@ async fn attempt(app: &AppHandle, s: &App, r: &Rejoin, user_id: Option<i64>, kil
     // Target for this relaunch: a client a spreading batch sent to its server gets a new one by
     // the same rule (`bulk::respread`). Otherwise, after a 288 shutdown, failed join, or repeat
     // rejoin, a fixed Server job id falls back to its Place so RoALT doesn't loop on a dead server.
-    let target = match respread_target(s, r).await {
+    let target = match respread_target(s, r, v.crowd_hop_pct).await {
         Some(t) => t,
+        // Off a crowded server only to a roomier one: none listed now, it stays where it is.
+        None if r.cause == CrashKind::Crowded => {
+            log::info!("instance {}: no roomier server to move to, it stays", r.from);
+            s.tracker.set_crowd_clear(&r.from);
+            return None;
+        }
         None => effective_target(&r.target, r.fallback_place),
     };
     // Before anything is closed: the relaunch would be refused, and the old client gone for nothing.
@@ -376,8 +383,10 @@ async fn attempt(app: &AppHandle, s: &App, r: &Rejoin, user_id: Option<i64>, kil
         Ok((_, inst)) => {
             record_relaunch(&s.db, r.account_id, commands::now_ms(), window_ms);
             s.tracker.set_rejoins(&inst.id, r.rejoins);
-            // Its next relaunch follows the batch's rule too, also when Roblox matched this one.
-            s.tracker.set_spread(&inst.id, r.spread);
+            // Its next relaunch follows the batch's rule too, also when Roblox matched this one; one
+            // moved off a crowded server keeps the rule it was moved by.
+            let spread = if r.cause == CrashKind::Crowded { r.spread.or_else(|| crate::instances::crowd::hop_mode(&r.target, None)) } else { r.spread };
+            s.tracker.set_spread(&inst.id, spread);
             // "Close after" counts the whole run, relaunches included.
             s.tracker.carry_session(&inst.id, &r.from);
             commands::instances_changed(app);
@@ -399,16 +408,19 @@ async fn attempt(app: &AppHandle, s: &App, r: &Rejoin, user_id: Option<i64>, kil
 
 /// A new public server for a client a spreading batch placed (`Rejoin::spread`), picked by that
 /// batch's rule and never the one it left; None when it wasn't spread, its target isn't a public
-/// game, or no server with room was listed (then `effective_target` decides, as before).
-async fn respread_target(s: &App, r: &Rejoin) -> Option<LaunchTarget> {
-    let mode = r.spread?;
+/// game, or no server with room was listed (then `effective_target` decides, as before). One moved
+/// off a crowded server goes by `crowd::hop_mode` and only to a server under `crowd_pct`.
+async fn respread_target(s: &App, r: &Rejoin, crowd_pct: u8) -> Option<LaunchTarget> {
+    let crowded = r.cause == CrashKind::Crowded;
+    let mode = if crowded { crate::instances::crowd::hop_mode(&r.target, r.spread)? } else { r.spread? };
     let (place_id, old) = match &r.target {
         LaunchTarget::Server { place_id, job_id } => (*place_id, Some(job_id.clone())),
         LaunchTarget::Place { place_id, .. } => (*place_id, None),
         _ => return None,
     };
     let old = s.tracker.get(&r.from).and_then(|i| i.job_id).or(old);
-    match crate::launcher::bulk::respread(s, r.account_id, place_id, mode, old.as_deref()).await {
+    let under = (crowded && crowd_pct > 0).then_some(crowd_pct);
+    match crate::launcher::bulk::respread(s, r.account_id, place_id, mode, old.as_deref(), under).await {
         Some(job_id) => {
             log::info!("relaunch of instance {}: new server {job_id} by its batch's rule ({mode:?})", r.from);
             Some(LaunchTarget::Server { place_id, job_id })

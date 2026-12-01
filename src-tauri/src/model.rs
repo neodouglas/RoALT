@@ -398,6 +398,10 @@ pub struct Settings {
     /// Close each client once its account's run has lasted this many hours (0: off, else 1..=168);
     /// a rejoin or restart goes on with the same run. Same exceptions.
     pub close_after_h: u32,
+    /// Move an account to another server once its server is this full, in percent of its seats (0:
+    /// off, else 50..=100; `instances::crowd`). Only clients sent to a game or spread by a batch
+    /// rule that wants room; never Full quality accounts', a held one or the one in front.
+    pub crowd_hop_pct: u8,
     /// Home's News tab: RoALT's releases on GitHub, the Roblox DevForum and Roblox's newsroom, every
     /// 30 minutes while shown (`news`). Off: none of them is asked.
     pub news: bool,
@@ -1011,6 +1015,7 @@ impl Default for Settings {
             online_count: true,
             restart_every_h: 0,
             close_after_h: 0,
+            crowd_hop_pct: 0,
             news: true,
             show_sponsor: true,
             sign_in_watch: true,
@@ -1132,6 +1137,8 @@ pub struct SettingsPatch {
     pub restart_every_h: Option<u32>,
     #[ts(optional)]
     pub close_after_h: Option<u32>,
+    #[ts(optional)]
+    pub crowd_hop_pct: Option<u8>,
     #[ts(optional)]
     pub news: Option<bool>,
     #[ts(optional)]
@@ -1983,6 +1990,8 @@ pub enum CrashKind {
     Mem,
     /// RoALT restarted it: it had run for `Settings.restart_every_h`.
     Timed,
+    /// RoALT moved it to another server: its own got crowded (`Settings.crowd_hop_pct`).
+    Crowded,
 }
 
 impl CrashKind {
@@ -1993,6 +2002,7 @@ impl CrashKind {
             Self::Hang => "hang",
             Self::Mem => "mem",
             Self::Timed => "timed",
+            Self::Crowded => "crowded",
         }
     }
 
@@ -2000,6 +2010,7 @@ impl CrashKind {
         match s {
             "disconnect" => Self::Disconnect,
             "timed" => Self::Timed,
+            "crowded" => Self::Crowded,
             "hang" => Self::Hang,
             "mem" => Self::Mem,
             "crash" => Self::Crash,

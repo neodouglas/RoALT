@@ -193,6 +193,7 @@ impl Event {
                 format!("🧹 {}", tr!("**{name}**: restarted, it used too much memory.", name = name))
             }
             Self::Restart { name, cause: CrashKind::Timed } => format!("⏱️ {}", tr!("**{name}**: restarted on its timer.", name = name)),
+            Self::Restart { name, cause: CrashKind::Crowded } => format!("🔀 {}", tr!("**{name}**: moved off a crowded server.", name = name)),
             Self::Restart { name, cause: CrashKind::Hang } => {
                 format!("🔁 {}", tr!("**{name}**: restarted after it stopped responding.", name = name))
             }

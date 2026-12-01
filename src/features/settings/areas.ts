@@ -33,7 +33,7 @@ export const AREAS: readonly AreaDef[] = [
     icon: "rocket",
     groups: [
       { label: "settings.group.starting", ids: ["multi", "protectLogin", "launchDelay", "launchArgs", "protectMain"] },
-      { label: "settings.group.recovery", ids: ["autoRejoin", "autoRestart", "breaker", "restartEvery", "closeAfter", "antiAfk"] },
+      { label: "settings.group.recovery", ids: ["autoRejoin", "autoRestart", "breaker", "restartEvery", "closeAfter", "crowdHop", "antiAfk"] },
       { label: "settings.group.stopping", ids: ["panic", "closeGrace", "shutdown"] },
       { label: "settings.client", ids: ["defaultLauncher", "askBrowserLinks", "client", "autoUpdate"] },
     ],
