@@ -814,10 +814,10 @@ fn recent_servers(s: &App, place_id: i64) -> HashSet<String> {
 /// The server a relaunched client of a spreading batch goes to (`instances::rejoin`): the next
 /// one `spread_list` gives for `mode` on a fresh page of `place_id`'s public servers, those the
 /// user's accounts are in or were just in last (`fresh_first`), never `old` (the server it
-/// left, which may be shut down or full by now). With `under_pct` (a move off a crowded server,
-/// `instances::crowd`), only servers under that share of their seats. None when no server with
+/// left, which may be shut down or full by now). With `at_most` (a move off a crowded server,
+/// `instances::crowd`), only servers that stay within that many players with it. None when no server with
 /// room is listed or the list can't be read: the caller then lets Roblox match it.
-pub(crate) async fn respread(s: &App, account_id: i64, place_id: i64, mode: SameServer, old: Option<&str>, under_pct: Option<u8>) -> Option<String> {
+pub(crate) async fn respread(s: &App, account_id: i64, place_id: i64, mode: SameServer, old: Option<&str>, at_most: Option<u32>) -> Option<String> {
     let order = order_for(mode);
     let cookie = super::account_cookie(s, account_id)
         .inspect_err(|e| log::warn!("relaunch: cookie of account {account_id} could not be read: {e}"))
@@ -826,8 +826,8 @@ pub(crate) async fn respread(s: &App, account_id: i64, place_id: i64, mode: Same
         .await
         .inspect_err(|e| log::warn!("relaunch: servers of place {place_id} could not be read: {e}"))
         .ok()?;
-    if let Some(pct) = under_pct {
-        list.retain(|s| crate::instances::crowd::roomy(s, pct));
+    if let Some(n) = at_most {
+        list.retain(|s| crate::instances::crowd::roomy(s, n));
     }
     pick_respread(list, mode, &recent_servers(s, place_id), old)
 }

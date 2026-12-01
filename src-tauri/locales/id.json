@@ -102,7 +102,7 @@
   "**{name}**: restarted on its timer.": "**{name}**: dimulai ulang oleh timernya.",
   "Moved to another server: its server got crowded": "Dipindahkan ke server lain: servernya penuh",
   "**{name}**: moved off a crowded server.": "**{name}**: pindah dari server yang penuh.",
-  "The crowded server line must be off (0) or 50 to 100%.": "Batas server penuh harus mati (0) atau 50 sampai 100%.",
+  "The crowded server line must be off (0) or 1 to 200 players.": "Batas server penuh harus mati (0) atau 1 sampai 200 pemain.",
   "This PC's memory is {pct}% full (clients running: {n}).": "Memori PC ini terisi {pct}% (klien berjalan: {n}).",
   "The clients keep the GPU at {pct}% (clients running: {n}).": "Klien membuat GPU tetap di {pct}% (klien berjalan: {n}).",
   "**{name}**: the client crashed in {game}.": "**{name}**: klien crash di {game}.",

@@ -1,13 +1,14 @@
-//! Moving accounts off a crowded server (`Settings.crowd_hop_pct`, 0: off). Every `EVERY_S` the
+//! Moving accounts off a crowded server (`Settings.crowd_hop_players`, 0: off). Every `EVERY_S` the
 //! tracker loop hands `check` the clients that may be moved (`Tracker::crowd_candidates`: in a
 //! public server of the game they were sent to, by a rule a crowded server goes against). Per
-//! game, one account's cookie reads the server list from the emptiest up (`OccupancyAsc`, full ones
-//! included), a page of 100 at a time, until each client's server is found or the list is past the
-//! line (at most `MAX_PAGES`). A server at `pct`% of its seats or more, while the list has a roomier
-//! one, is a strike (`Tracker::set_crowd`); `CROWD_STRIKES` in a row and `take_rejoins` hands the
+//! game, the server list is read from the emptiest up (`OccupancyAsc`, full ones included), a page
+//! of 100 at a time and each page with the next account's cookie (Roblox limits the list per
+//! account), until each client's server is found or the list is past the line (at most
+//! `MAX_PAGES`). A server with more than `n` players, while the list has a roomier one, is a strike (`Tracker::set_crowd`); `CROWD_STRIKES` in a row and `take_rejoins` hands the
 //! client out as `Crowded`. `instances::rejoin` then moves it like a restart, to a server picked by
-//! its batch's rule (Most empty when it had none) under the line, never the one it left. Only
-//! HTTP, a few requests every two minutes while clients qualify: no polling of the clients.
+//! its batch's rule (Most empty when it had none) that stays within the line with it, never the one
+//! it left. Only HTTP, a few requests every two minutes while clients qualify: no polling of the
+//! clients.
 
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -22,7 +23,7 @@ use crate::model::{GameServer, LaunchTarget, SameServer, ServerOrder};
 /// How often the servers are looked at, in tracker ticks (seconds).
 pub const EVERY_S: u64 = 120;
 /// Pages of 100 servers read per game and check, at most.
-const MAX_PAGES: usize = 4;
+const MAX_PAGES: usize = 6;
 /// One check at a time: a slow network doesn't pile them up.
 static RUNNING: AtomicBool = AtomicBool::new(false);
 
@@ -55,37 +56,38 @@ pub fn hop_mode(target: &LaunchTarget, spread: Option<SameServer>) -> Option<Sam
     }
 }
 
-/// `playing` of `max` seats is at `pct`% or more (pure).
-pub fn is_crowded(playing: i32, max: i32, pct: u8) -> bool {
-    max > 0 && i64::from(playing) * 100 >= i64::from(pct) * i64::from(max)
+/// More than `n` players (pure).
+pub fn is_crowded(playing: i32, n: u32) -> bool {
+    i64::from(playing) > i64::from(n)
 }
 
-/// A server a moved client may go to (pure): a public one under the line with a spare seat.
-pub fn roomy(s: &GameServer, pct: u8) -> bool {
-    is_uuid(&s.id) && s.playing >= 0 && i64::from(s.playing) + 2 <= i64::from(s.max_players) && !is_crowded(s.playing, s.max_players, pct)
+/// A server a moved client may go to (pure): a public one that stays within `n` players with it,
+/// with a spare seat.
+pub fn roomy(s: &GameServer, n: u32) -> bool {
+    is_uuid(&s.id) && s.playing >= 0 && i64::from(s.playing) + 2 <= i64::from(s.max_players) && !is_crowded(s.playing + 1, n)
 }
 
-/// Whether `job` is crowded (pure), from the servers read so far, emptiest first. Some(true): at
-/// `pct`% or more while another server is roomy; Some(false): not, or no roomier one to go to;
+/// Whether `job` is crowded (pure), from the servers read so far, emptiest first. Some(true): more
+/// than `n` players while another server is roomy; Some(false): not, or no roomier one to go to;
 /// None: not known (yet: more pages may list it; or not listed at all: a reserved server, or shut down).
-pub fn verdict(servers: &[GameServer], job: &str, pct: u8) -> Option<bool> {
-    let other = || servers.iter().any(|s| !s.id.eq_ignore_ascii_case(job) && roomy(s, pct));
+pub fn verdict(servers: &[GameServer], job: &str, n: u32) -> Option<bool> {
+    let other = || servers.iter().any(|s| !s.id.eq_ignore_ascii_case(job) && roomy(s, n));
     match servers.iter().find(|s| s.id.eq_ignore_ascii_case(job)) {
-        Some(me) => Some(is_crowded(me.playing, me.max_players, pct) && other()),
+        Some(me) => Some(is_crowded(me.playing, n) && other()),
         // Not listed yet, and the list is past the line already: it holds at least as many.
-        None => servers.last().filter(|l| is_crowded(l.playing, l.max_players, pct)).map(|_| other()),
+        None => servers.last().filter(|l| is_crowded(l.playing, n)).map(|_| other()),
     }
 }
 
 /// One look at the candidates' servers, on the async runtime; the result goes to the tracker.
-pub fn check(app: &AppHandle, pct: u8, skip: Vec<String>) {
+pub fn check(app: &AppHandle, n: u32, skip: Vec<String>) {
     if RUNNING.swap(true, Ordering::Relaxed) {
         return;
     }
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         let s = app.state::<App>();
-        let found = look(&s, pct, &skip).await;
+        let found = look(&s, n, &skip).await;
         if !found.is_empty() {
             s.tracker.set_crowd(&found);
         }
@@ -93,7 +95,7 @@ pub fn check(app: &AppHandle, pct: u8, skip: Vec<String>) {
     });
 }
 
-async fn look(s: &App, pct: u8, skip: &[String]) -> Vec<(String, String, Option<bool>)> {
+async fn look(s: &App, n: u32, skip: &[String]) -> Vec<(String, String, Option<bool>)> {
     let mut by_place: BTreeMap<i64, Vec<Candidate>> = BTreeMap::new();
     for c in s.tracker.crowd_candidates(skip, crate::commands::now_ms()) {
         by_place.entry(c.place_id).or_default().push(c);
@@ -103,11 +105,13 @@ async fn look(s: &App, pct: u8, skip: &[String]) -> Vec<(String, String, Option<
     }
     let mut out = Vec::new();
     for (place, list) in by_place {
-        let servers = read(s, &list, place, pct).await;
+        let servers = read(s, &list, place, n).await;
         for c in list {
-            let v = servers.as_ref().and_then(|servers| verdict(servers, &c.job_id, pct));
+            let v = servers.as_ref().and_then(|servers| verdict(servers, &c.job_id, n));
             if v == Some(true) {
-                log::info!("instance {}: server {} of place {place} is {pct}% full or more", c.id, c.job_id);
+                log::info!("instance {}: server {} of place {place} has more than {n} players", c.id, c.job_id);
+            } else if v.is_none() {
+                log::debug!("instance {}: players in server {} of place {place} not known this time", c.id, c.job_id);
             }
             out.push((c.id, c.job_id, v));
         }
@@ -116,12 +120,16 @@ async fn look(s: &App, pct: u8, skip: &[String]) -> Vec<(String, String, Option<
 }
 
 /// The servers of `place`, emptiest first, as far as needed for `list`; None when they can't be read.
-async fn read(s: &App, list: &[Candidate], place: i64, pct: u8) -> Option<Vec<GameServer>> {
-    // Any of the accounts there whose cookie reads.
-    let (account, cookie) = list.iter().find_map(|c| crate::launcher::account_cookie(s, c.account_id).ok().map(|k| (c.account_id, k)))?;
+async fn read(s: &App, list: &[Candidate], place: i64, n: u32) -> Option<Vec<GameServer>> {
+    // The accounts there whose cookie reads, taking turns page by page.
+    let readers: Vec<_> = list.iter().filter_map(|c| crate::launcher::account_cookie(s, c.account_id).ok().map(|k| (c.account_id, k))).collect();
+    if readers.is_empty() {
+        return None;
+    }
     let (mut servers, mut cursor) = (Vec::new(), None::<String>);
-    for _ in 0..MAX_PAGES {
-        let page = match s.api.servers_public(account, Some(&cookie), place, ServerOrder::OccupancyAsc, false, 100, cursor.as_deref()).await {
+    for i in 0..MAX_PAGES {
+        let (account, cookie) = &readers[i % readers.len()];
+        let page = match s.api.servers_public(*account, Some(cookie), place, ServerOrder::OccupancyAsc, false, 100, cursor.as_deref()).await {
             Ok(p) => p,
             // Roblox refused that order for this account: no way to tell, this time.
             Err(AppError::Invalid(e)) => {
@@ -135,7 +143,7 @@ async fn read(s: &App, list: &[Candidate], place: i64, pct: u8) -> Option<Vec<Ga
         };
         servers.extend(page.servers);
         cursor = page.next_cursor.filter(|c| !c.is_empty());
-        if cursor.is_none() || list.iter().all(|c| verdict(&servers, &c.job_id, pct).is_some()) {
+        if cursor.is_none() || list.iter().all(|c| verdict(&servers, &c.job_id, n).is_some()) {
             break;
         }
     }
@@ -155,30 +163,28 @@ mod tests {
     const C: &str = "33333333-3333-4333-8333-333333333333";
 
     #[test]
-    fn crowded_from_the_line_up() {
-        assert!(!is_crowded(15, 20, 80));
-        assert!(is_crowded(16, 20, 80));
-        assert!(is_crowded(20, 20, 100));
-        assert!(!is_crowded(19, 20, 100));
-        assert!(!is_crowded(5, 0, 80), "no seats known: never");
+    fn crowded_over_the_line() {
+        assert!(!is_crowded(4, 4), "4 players with the account is fine");
+        assert!(is_crowded(5, 4));
+        assert!(!is_crowded(0, 1));
     }
 
     #[test]
     fn verdict_needs_a_roomier_server() {
-        let list = [server(B, 2, 20), server(C, 9, 20), server(A, 17, 20)];
-        assert_eq!(verdict(&list, A, 80), Some(true));
-        assert_eq!(verdict(&list, &A.to_uppercase(), 80), Some(true), "job ids compare without case");
-        assert_eq!(verdict(&list, C, 80), Some(false));
-        assert_eq!(verdict(&[server(B, 18, 20), server(A, 19, 20)], A, 80), Some(false), "nowhere roomier to go");
+        let list = [server(B, 2, 12), server(C, 4, 12), server(A, 6, 12)];
+        assert_eq!(verdict(&list, A, 4), Some(true));
+        assert_eq!(verdict(&list, &A.to_uppercase(), 4), Some(true), "job ids compare without case");
+        assert_eq!(verdict(&list, C, 4), Some(false));
+        assert_eq!(verdict(&[server(B, 4, 12), server(A, 6, 12)], A, 4), Some(false), "4 + the account would be over: nowhere to go");
     }
 
     #[test]
     fn verdict_from_a_list_past_the_line() {
-        let page = [server(B, 1, 20), server(C, 16, 20)];
-        assert_eq!(verdict(&page, A, 80), Some(true), "not listed yet: at least 16");
-        let low = [server(B, 1, 20), server(C, 3, 20)];
-        assert_eq!(verdict(&low, A, 80), None, "more pages to read, or not listed at all");
-        assert_eq!(verdict(&[], A, 80), None);
+        let page = [server(B, 1, 12), server(C, 5, 12)];
+        assert_eq!(verdict(&page, A, 4), Some(true), "not listed yet: at least 5");
+        let low = [server(B, 1, 12), server(C, 3, 12)];
+        assert_eq!(verdict(&low, A, 4), None, "more pages to read, or not listed at all");
+        assert_eq!(verdict(&[], A, 4), None);
     }
 
     #[test]
@@ -194,9 +200,9 @@ mod tests {
 
     #[test]
     fn roomy_leaves_out_crowded_and_full() {
-        assert!(roomy(&server(A, 5, 20), 80));
-        assert!(!roomy(&server(A, 16, 20), 80));
-        assert!(!roomy(&server(A, 19, 20), 100), "no spare seat");
-        assert!(!roomy(&server("not-a-guid", 1, 20), 80));
+        assert!(roomy(&server(A, 3, 12), 4));
+        assert!(!roomy(&server(A, 4, 12), 4), "it would make 5");
+        assert!(!roomy(&server(A, 11, 12), 100), "no spare seat");
+        assert!(!roomy(&server("not-a-guid", 1, 12), 4));
     }
 }

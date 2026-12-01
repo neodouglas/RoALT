@@ -108,7 +108,7 @@
   "**{name}**: restarted on its timer.": "**{name}**: khởi động lại theo hẹn giờ.",
   "Moved to another server: its server got crowded": "Đã chuyển sang máy chủ khác: máy chủ cũ bị đông",
   "**{name}**: moved off a crowded server.": "**{name}**: đã chuyển khỏi máy chủ đông.",
-  "The crowded server line must be off (0) or 50 to 100%.": "Ngưỡng máy chủ đông phải tắt (0) hoặc từ 50 đến 100%.",
+  "The crowded server line must be off (0) or 1 to 200 players.": "Ngưỡng máy chủ đông phải tắt (0) hoặc từ 1 đến 200 người chơi.",
   "This PC's memory is {pct}% full (clients running: {n}).": "Bộ nhớ của PC này đã đầy {pct}% (client đang chạy: {n}).",
   "The clients keep the GPU at {pct}% (clients running: {n}).": "Các client giữ GPU ở mức {pct}% (client đang chạy: {n}).",
   "**{name}**: the client crashed in {game}.": "**{name}**: client bị crash trong {game}.",

@@ -102,7 +102,7 @@
   "**{name}**: restarted on its timer.": "**{name}**: перезапущен по таймеру.",
   "Moved to another server: its server got crowded": "Перемещён на другой сервер: его сервер заполнился",
   "**{name}**: moved off a crowded server.": "**{name}**: перемещён с переполненного сервера.",
-  "The crowded server line must be off (0) or 50 to 100%.": "Порог заполненного сервера должен быть выключен (0) или от 50 до 100%.",
+  "The crowded server line must be off (0) or 1 to 200 players.": "Порог заполненного сервера должен быть выключен (0) или от 1 до 200 игроков.",
   "This PC's memory is {pct}% full (clients running: {n}).": "Память этого ПК заполнена на {pct}% (запущено клиентов: {n}).",
   "The clients keep the GPU at {pct}% (clients running: {n}).": "Клиенты держат GPU на {pct}% (запущено клиентов: {n}).",
   "**{name}**: the client crashed in {game}.": "**{name}**: сбой клиента в {game}.",

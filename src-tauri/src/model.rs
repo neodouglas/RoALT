@@ -398,10 +398,10 @@ pub struct Settings {
     /// Close each client once its account's run has lasted this many hours (0: off, else 1..=168);
     /// a rejoin or restart goes on with the same run. Same exceptions.
     pub close_after_h: u32,
-    /// Move an account to another server once its server is this full, in percent of its seats (0:
-    /// off, else 50..=100; `instances::crowd`). Only clients sent to a game or spread by a batch
+    /// Move an account to another server once its server has more players than this, the account
+    /// included (0: off, else 1..=200; `instances::crowd`). Only clients sent to a game or spread by a batch
     /// rule that wants room; never Full quality accounts', a held one or the one in front.
-    pub crowd_hop_pct: u8,
+    pub crowd_hop_players: u32,
     /// Home's News tab: RoALT's releases on GitHub, the Roblox DevForum and Roblox's newsroom, every
     /// 30 minutes while shown (`news`). Off: none of them is asked.
     pub news: bool,
@@ -1015,7 +1015,7 @@ impl Default for Settings {
             online_count: true,
             restart_every_h: 0,
             close_after_h: 0,
-            crowd_hop_pct: 0,
+            crowd_hop_players: 0,
             news: true,
             show_sponsor: true,
             sign_in_watch: true,
@@ -1138,7 +1138,7 @@ pub struct SettingsPatch {
     #[ts(optional)]
     pub close_after_h: Option<u32>,
     #[ts(optional)]
-    pub crowd_hop_pct: Option<u8>,
+    pub crowd_hop_players: Option<u32>,
     #[ts(optional)]
     pub news: Option<bool>,
     #[ts(optional)]
@@ -1990,7 +1990,7 @@ pub enum CrashKind {
     Mem,
     /// RoALT restarted it: it had run for `Settings.restart_every_h`.
     Timed,
-    /// RoALT moved it to another server: its own got crowded (`Settings.crowd_hop_pct`).
+    /// RoALT moved it to another server: its own got crowded (`Settings.crowd_hop_players`).
     Crowded,
 }
 

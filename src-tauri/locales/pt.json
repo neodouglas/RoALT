@@ -108,7 +108,7 @@
   "**{name}**: restarted on its timer.": "**{name}**: reiniciado pelo temporizador.",
   "Moved to another server: its server got crowded": "Movido para outro servidor: o servidor dele lotou",
   "**{name}**: moved off a crowded server.": "**{name}**: saiu de um servidor lotado.",
-  "The crowded server line must be off (0) or 50 to 100%.": "O limite de servidor lotado deve ser desligado (0) ou de 50 a 100%.",
+  "The crowded server line must be off (0) or 1 to 200 players.": "O limite de servidor lotado deve ser desligado (0) ou de 1 a 200 jogadores.",
   "This PC's memory is {pct}% full (clients running: {n}).": "A memória deste PC está {pct}% cheia (clientes em execução: {n}).",
   "The clients keep the GPU at {pct}% (clients running: {n}).": "Os clientes mantêm a GPU em {pct}% (clientes em execução: {n}).",
   "**{name}**: the client crashed in {game}.": "**{name}**: o cliente crashou em {game}.",

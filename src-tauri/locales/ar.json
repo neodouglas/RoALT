@@ -108,7 +108,7 @@
   "**{name}**: restarted on its timer.": "**{name}**: أُعيد تشغيله حسب المؤقت.",
   "Moved to another server: its server got crowded": "نُقل إلى خادم آخر: ازدحم خادمه",
   "**{name}**: moved off a crowded server.": "**{name}**: نُقل من خادم مزدحم.",
-  "The crowded server line must be off (0) or 50 to 100%.": "يجب أن يكون حد الخادم المزدحم متوقفًا (0) أو من 50 إلى 100%.",
+  "The crowded server line must be off (0) or 1 to 200 players.": "يجب أن يكون حد الخادم المزدحم متوقفًا (0) أو من 1 إلى 200 لاعب.",
   "This PC's memory is {pct}% full (clients running: {n}).": "ذاكرة هذا الحاسوب ممتلئة بنسبة {pct}% (العملاء العاملون: {n}).",
   "The clients keep the GPU at {pct}% (clients running: {n}).": "العملاء يبقون بطاقة الرسوميات عند {pct}% (العملاء العاملون: {n}).",
   "**{name}**: the client crashed in {game}.": "**{name}**: انهار العميل في {game}.",

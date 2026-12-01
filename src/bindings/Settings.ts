@@ -190,11 +190,11 @@ restartEveryH: number,
  */
 closeAfterH: number, 
 /**
- * Move an account to another server once its server is this full, in percent of its seats (0:
- * off, else 50..=100; `instances::crowd`). Only clients sent to a game or spread by a batch
+ * Move an account to another server once its server has more players than this, the account
+ * included (0: off, else 1..=200; `instances::crowd`). Only clients sent to a game or spread by a batch
  * rule that wants room; never Full quality accounts', a held one or the one in front.
  */
-crowdHopPct: number, 
+crowdHopPlayers: number, 
 /**
  * Home's News tab: RoALT's releases on GitHub, the Roblox DevForum and Roblox's newsroom, every
  * 30 minutes while shown (`news`). Off: none of them is asked.

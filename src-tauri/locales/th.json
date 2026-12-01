@@ -108,7 +108,7 @@
   "**{name}**: restarted on its timer.": "**{name}**: รีสตาร์ตตามตัวจับเวลา",
   "Moved to another server: its server got crowded": "ย้ายไปเซิร์ฟเวอร์อื่น: เซิร์ฟเวอร์เดิมคนแน่น",
   "**{name}**: moved off a crowded server.": "**{name}**: ย้ายออกจากเซิร์ฟเวอร์ที่แออัด",
-  "The crowded server line must be off (0) or 50 to 100%.": "เกณฑ์เซิร์ฟเวอร์แออัดต้องปิด (0) หรือ 50 ถึง 100%",
+  "The crowded server line must be off (0) or 1 to 200 players.": "เกณฑ์เซิร์ฟเวอร์แออัดต้องปิด (0) หรือ 1 ถึง 200 ผู้เล่น",
   "This PC's memory is {pct}% full (clients running: {n}).": "หน่วยความจำของพีซีเครื่องนี้เต็ม {pct}% (ไคลเอนต์ที่ทำงาน: {n})",
   "The clients keep the GPU at {pct}% (clients running: {n}).": "ไคลเอนต์ใช้ GPU อยู่ที่ {pct}% ต่อเนื่อง (ไคลเอนต์ที่ทำงาน: {n})",
   "**{name}**: the client crashed in {game}.": "**{name}**: ไคลเอนต์แครชใน {game}",

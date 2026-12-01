@@ -122,7 +122,7 @@ fn enabled(v: &Settings, cause: CrashKind) -> bool {
         CrashKind::Crash | CrashKind::Hang => v.auto_restart_on_crash,
         CrashKind::Mem => v.mem_restart_mb > 0,
         CrashKind::Timed => v.restart_every_h > 0,
-        CrashKind::Crowded => v.crowd_hop_pct > 0,
+        CrashKind::Crowded => v.crowd_hop_players > 0,
     }
 }
 
@@ -224,7 +224,7 @@ async fn attempt(app: &AppHandle, s: &App, r: &Rejoin, user_id: Option<i64>, kil
     // Target for this relaunch: a client a spreading batch sent to its server gets a new one by
     // the same rule (`bulk::respread`). Otherwise, after a 288 shutdown, failed join, or repeat
     // rejoin, a fixed Server job id falls back to its Place so RoALT doesn't loop on a dead server.
-    let target = match respread_target(s, r, v.crowd_hop_pct).await {
+    let target = match respread_target(s, r, v.crowd_hop_players).await {
         Some(t) => t,
         // Off a crowded server only to a roomier one: none listed now, it stays where it is.
         None if r.cause == CrashKind::Crowded => {
@@ -409,8 +409,8 @@ async fn attempt(app: &AppHandle, s: &App, r: &Rejoin, user_id: Option<i64>, kil
 /// A new public server for a client a spreading batch placed (`Rejoin::spread`), picked by that
 /// batch's rule and never the one it left; None when it wasn't spread, its target isn't a public
 /// game, or no server with room was listed (then `effective_target` decides, as before). One moved
-/// off a crowded server goes by `crowd::hop_mode` and only to a server under `crowd_pct`.
-async fn respread_target(s: &App, r: &Rejoin, crowd_pct: u8) -> Option<LaunchTarget> {
+/// off a crowded server goes by `crowd::hop_mode` and only to a server that stays within `crowd_players`.
+async fn respread_target(s: &App, r: &Rejoin, crowd_players: u32) -> Option<LaunchTarget> {
     let crowded = r.cause == CrashKind::Crowded;
     let mode = if crowded { crate::instances::crowd::hop_mode(&r.target, r.spread)? } else { r.spread? };
     let (place_id, old) = match &r.target {
@@ -419,7 +419,7 @@ async fn respread_target(s: &App, r: &Rejoin, crowd_pct: u8) -> Option<LaunchTar
         _ => return None,
     };
     let old = s.tracker.get(&r.from).and_then(|i| i.job_id).or(old);
-    let under = (crowded && crowd_pct > 0).then_some(crowd_pct);
+    let under = (crowded && crowd_players > 0).then_some(crowd_players);
     match crate::launcher::bulk::respread(s, r.account_id, place_id, mode, old.as_deref(), under).await {
         Some(job_id) => {
             log::info!("relaunch of instance {}: new server {job_id} by its batch's rule ({mode:?})", r.from);

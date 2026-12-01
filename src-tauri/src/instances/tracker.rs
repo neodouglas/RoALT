@@ -1444,10 +1444,10 @@ impl Tracker {
                             skip
                         };
                         // Crowded servers: a look at the server lists every `crowd::EVERY_S`, off this thread.
-                        if v.crowd_hop_pct == 0 {
+                        if v.crowd_hop_players == 0 {
                             s.tracker.set_crowd(&[]);
                         } else if tick.is_multiple_of(super::crowd::EVERY_S) && !s.bulk.any_busy() {
-                            super::crowd::check(&handle, v.crowd_hop_pct, skip());
+                            super::crowd::check(&handle, v.crowd_hop_players, skip());
                         }
                         if v.restart_every_h > 0 || v.close_after_h > 0 {
                             let now = crate::commands::now_ms();

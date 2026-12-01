@@ -128,8 +128,8 @@ const SETTINGS_ENTRIES: readonly Entry[] = [
     control: { kind: "offOrValue", ...RANGES.timerHours, unit: "settings.unit.hours", short: "settings.unit.h" }, aliases: ["close", "stop", "timer", "hours", "schedule"],
   },
   {
-    id: "crowdHop", place: launching, label: "settings.crowdHop", hint: "settings.crowdHopShort", more: "settings.crowdHopHint", field: "crowdHopPct",
-    control: { kind: "offOrValue", ...RANGES.crowdPct, unit: "settings.unit.percentFull", short: "settings.unit.pct" }, aliases: ["server", "full", "crowded", "players", "hop", "move", "empty"],
+    id: "crowdHop", place: launching, label: "settings.crowdHop", hint: "settings.crowdHopShort", more: "settings.crowdHopHint", field: "crowdHopPlayers",
+    control: { kind: "offOrValue", ...RANGES.crowdPlayers, unit: "settings.unit.playersMax", short: "settings.unit.players" }, aliases: ["server", "full", "crowded", "players", "hop", "move", "empty"],
   },
   { id: "antiAfk", place: launching, label: "settings.antiAfk", hint: "settings.antiAfkShort", more: ["settings.antiAfkHint", "settings.antiAfkHowHint"], field: "antiAfk.enabled", control: SWITCH, aliases: ["afk", "idle", "kick"] },
   {

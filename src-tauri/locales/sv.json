@@ -102,7 +102,7 @@
   "**{name}**: restarted on its timer.": "**{name}**: omstartad av sin timer.",
   "Moved to another server: its server got crowded": "Flyttad till en annan server: dess server blev full",
   "**{name}**: moved off a crowded server.": "**{name}**: flyttad från en full server.",
-  "The crowded server line must be off (0) or 50 to 100%.": "Gränsen för full server måste vara av (0) eller 50 till 100%.",
+  "The crowded server line must be off (0) or 1 to 200 players.": "Gränsen för full server måste vara av (0) eller 1 till 200 spelare.",
   "This PC's memory is {pct}% full (clients running: {n}).": "Den här datorns minne är {pct}% fullt (klienter som körs: {n}).",
   "The clients keep the GPU at {pct}% (clients running: {n}).": "Klienterna håller GPU:n på {pct}% (klienter som körs: {n}).",
   "**{name}**: the client crashed in {game}.": "**{name}**: klienten kraschade i {game}.",
