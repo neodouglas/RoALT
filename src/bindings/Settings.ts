@@ -217,6 +217,12 @@ rolimonsValues: boolean,
  */
 minimizeOnLaunch: boolean, 
 /**
+ * Minimize a client again once it has stayed on screen this many seconds without the focus
+ * (`instances::idle`; 0: off, else 15..=3600). Never a Full quality account's, nor one
+ * loading, not responding or held.
+ */
+minimizeIdleS: number, 
+/**
  * System-wide key combination for Kill all, like "Ctrl+Shift+F12"; "" for none.
  */
 panicHotkey: string, 

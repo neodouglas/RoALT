@@ -89,7 +89,7 @@ let settings: Settings = {
   adaptive: { enabled: false, background: { cpuCap: 25, eco: true, trimEveryMin: null, affinity: null } }, bandwidthKbps: 0,
   antiAfk: { enabled: false, intervalMin: 15 },
   discord: { crash: true, hang: true, memRestart: true, disconnect: true, restart: true, breaker: true, batchDone: true, launch: false, signIn: true, throttle: false, update: true, pc: false, statusEveryMin: 0, ping: "", pingLevel: "urgent" },
-  autoUpdate: false, selfUpdate: true, tabLayout: "top", discordPresence: true, discordRpc: { showGame: true, showCount: true, showElapsed: true, showButtons: true, customDetails: "", customState: "", activity: "playing", statusText: "app", image: "logo", imageUrl: "", imageText: "", idleDetails: "", idleState: "", onlyInGame: false, button1Label: "", button1Url: "", button2Label: "", button2Url: "" }, onlineCount: true, news: true, restartEveryH: 0, closeAfterH: 0, showSponsor: true, signInWatch: true, toggleHotkey: "", tileHotkey: "", minimizeHotkey: "", minimizeOnLaunch: false, microWidth: 320, microHeight: 240, tinyOnLaunch: false, panicHotkey: "", cleanLogs: false, fpsCap: 0, lowGraphics: true, skipSplash: false, protectMain: true, muteOnLaunch: false, windowLayout: "off", layoutMonitor: "", keepSpots: false, lighterRendering: true, renderFlags: { msaa: "x1", texture: "lowest", mode: "default", graySky: false, noGrass: true, lowestFrm: true, pauseVoxelizer: false },
+  autoUpdate: false, selfUpdate: true, tabLayout: "top", discordPresence: true, discordRpc: { showGame: true, showCount: true, showElapsed: true, showButtons: true, customDetails: "", customState: "", activity: "playing", statusText: "app", image: "logo", imageUrl: "", imageText: "", idleDetails: "", idleState: "", onlyInGame: false, button1Label: "", button1Url: "", button2Label: "", button2Url: "" }, onlineCount: true, news: true, restartEveryH: 0, closeAfterH: 0, showSponsor: true, signInWatch: true, toggleHotkey: "", tileHotkey: "", minimizeHotkey: "", minimizeOnLaunch: false, minimizeIdleS: 0, microWidth: 320, microHeight: 240, tinyOnLaunch: false, panicHotkey: "", cleanLogs: false, fpsCap: 0, lowGraphics: true, skipSplash: false, protectMain: true, muteOnLaunch: false, windowLayout: "off", layoutMonitor: "", keepSpots: false, lighterRendering: true, renderFlags: { msaa: "x1", texture: "lowest", mode: "default", graySky: false, noGrass: true, lowestFrm: true, pauseVoxelizer: false, resolution: "default" },
   askBrowserLinks: false, customFlags: {}, customFlagsScope: "global", lockPurchases: true, rolimonsValues: false,
   allowPublicNetworks: true, language: "", modsOn: true, modsAck: false, onboarded: false,
   remote: { enabled: false, pcName: "", blockOnPublicNetwork: false, relayUrl: "wss://remote.roalt.dev/ws/remote", allowViewPreviews: true },
@@ -1605,6 +1605,8 @@ async function handle(cmd: string, args: Args): Promise<unknown> {
       settings = { ...settings, ...args.patch };
       return { ...settings };
 
+    case "flags_denied":
+      return { flags: ["DFIntTaskSchedulerTargetFps"], clientStartedAt: Date.now() - 600_000 };
     case "performance_profile":
       return perfProfile(args.previewFps);
     case "performance_export":

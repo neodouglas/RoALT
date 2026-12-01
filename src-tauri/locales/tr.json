@@ -434,5 +434,6 @@
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox art arda birkaç hesaptan insan doğrulaması istiyor. Birkaç dakika bekle.",
   "Links must start with https:// and have no spaces.": "Bağlantılar https:// ile başlamalı ve boşluk içermemeli.",
   "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Görünüşe göre bir VPN açık ve Roblox VPN adreslerini daha sık reddediyor. VPN olmadan dene ya da Roblox ve RoALT'ı VPN dışında bırak (split tunneling).",
-  "The MCP port must be 1024 to 65535.": "MCP bağlantı noktası 1024 ile 65535 arasında olmalı."
+  "The MCP port must be 1024 to 65535.": "MCP bağlantı noktası 1024 ile 65535 arasında olmalı.",
+  "Minimize after must be off (0) or 15 to 3600 seconds.": "Şu süreden sonra küçült kapalı (0) ya da 15 ile 3600 saniye arasında olmalı."
 }

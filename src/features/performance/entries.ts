@@ -47,12 +47,28 @@ export const PERFORMANCE_ENTRIES: readonly Entry[] = [
       ],
     },
   },
+  {
+    id: "renderResolution", ...flags, label: "performance.resolution", hint: "performance.hintResolution", field: "renderFlags.resolution", aliases: ["resolution", "kilopixels", "360p", "480p", "720p"],
+    control: {
+      kind: "select",
+      options: [
+        { value: "default", label: "performance.robloxDefault" },
+        { value: "p360", label: { text: "640 × 360" } },
+        { value: "p480", label: { text: "854 × 480" } },
+        { value: "p720", label: { text: "1280 × 720" } },
+      ],
+    },
+  },
   { id: "graySky", ...flags, label: "performance.graySky", hint: "performance.hintGraySky", field: "renderFlags.graySky", control: { kind: "switch" }, aliases: ["skybox"] },
   { id: "noGrass", ...flags, label: "performance.noGrass", hint: "performance.hintNoGrass", field: "renderFlags.noGrass", control: { kind: "switch" } },
   { id: "lowestFrm", ...flags, label: "performance.lowestFrm", hint: "performance.hintLowestFrm", field: "renderFlags.lowestFrm", control: { kind: "switch" }, aliases: ["frm"] },
   { id: "pauseVoxelizer", ...flags, label: "performance.pauseVoxelizer", hint: "performance.hintPauseVoxelizer", field: "renderFlags.pauseVoxelizer", control: { kind: "switch" }, aliases: ["voxel"] },
   { id: "customFlags", place: perf, label: "flags.title", hint: (c) => (c.s.customFlagsScope === "account" ? "flags.hintAccount" : "flags.hint"), more: "flags.more", field: ["customFlags", "customFlagsScope"], control: { kind: "custom" }, aliases: ["fflags", "fastflags", "flags", "ClientAppSettings", "bloxstrap"] },
   { id: "minimize", place: perf, label: "settings.minimize", hint: "performance.hintMinimize", more: "settings.minimizeHint", field: "minimizeOnLaunch", control: { kind: "switch" }, aliases: ["hide"] },
+  {
+    id: "minimizeIdle", place: perf, label: "performance.minimizeIdle", hint: "performance.hintMinimizeIdle", field: "minimizeIdleS",
+    control: { kind: "offOrValue", ...RANGES.minimizeIdleS, unit: "settings.unit.seconds", short: "settings.unit.s" }, aliases: ["idle", "unfocused", "background", "hide", "gpu"],
+  },
   { id: "tinyOnLaunch", place: perf, label: "performance.tinyOnLaunch", hint: "performance.hintTinyOnLaunch", field: "tinyOnLaunch", control: { kind: "switch" }, aliases: ["micro", "small", "tiny window size", "width", "height"] },
   { id: "mute", place: perf, label: "performance.muteOnLaunch", hint: "performance.hintMuteOnLaunch", field: "muteOnLaunch", control: { kind: "switch" }, aliases: ["sound", "audio"] },
 

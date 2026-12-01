@@ -11,6 +11,14 @@ What changed in each RoALT release. Patch releases between these list their comm
   Claude Code or another AI app on this PC can launch, close and restart clients, read logs, and
   change settings, Roblox options and favourites. Off by default, 127.0.0.1 only, token required;
   cookies, passwords and the vault are never exposed. See [docs/MCP.md](docs/MCP.md).
+- **Render resolution.** Settings › Performance › Lighter rendering can ask Roblox to draw the 3D
+  scene at 640 × 360, 854 × 480 or 1280 × 720 whatever the window's size
+  (`DFIntDebugDynamicRenderKiloPixels`), for less GPU per client. Roblox may not take it yet.
+- **Refused flags are named.** When Roblox refuses an FFlag (not on its allowlist), the client's
+  log says so; Custom FFlags and Render resolution now show which ones did nothing.
+- **Minimize after.** Settings › Performance can minimize a client again once it has stayed on
+  screen a while without your focus (off by default). A minimized client draws nothing. The client
+  in front, Full quality accounts and clients loading or not responding are left alone.
 
 ## 1.5.0 (2026-11-30)
 

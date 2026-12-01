@@ -15,6 +15,7 @@ import { isLive } from "../launch/Running";
 import { FACTS_SHOWN, KEYS, LABELS, named, ownCaps, perClient, PRESETS, same, SHARED, type ProfileKey } from "./presets";
 
 const MODE_NAMES = { d3d11: "Direct3D 11", vulkan: "Vulkan", opengl: "OpenGL" } as const;
+const RESOLUTION_NAMES = { p360: "640 × 360", p480: "854 × 480", p720: "1280 × 720" } as const;
 const onOff = (on: boolean) => t(on ? "common.on" : "common.off");
 const pct = (n: number | null) => (n ? t("settings.percent", { n }) : t("common.off"));
 const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -34,6 +35,7 @@ function valueText(k: ProfileKey, v: Profile[ProfileKey] | Settings[ProfileKey])
       v.msaa === "default" ? null : `MSAA ${v.msaa}`,
       v.texture === "default" ? null : `${t("performance.texture")}: ${t(`performance.tex${capitalize(v.texture)}` as Key)}`,
       v.mode === "default" ? null : MODE_NAMES[v.mode],
+      v.resolution === "default" ? null : `${t("performance.resolution")}: ${RESOLUTION_NAMES[v.resolution]}`,
       ...strip.map(([on, key]) => (on ? t(key) : null)),
     ];
     return parts.filter(Boolean).join(" · ") || t("performance.robloxDefault");

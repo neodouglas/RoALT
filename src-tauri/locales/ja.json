@@ -422,5 +422,6 @@
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox が複数のアカウントで続けてロボット確認を求めています。数分待ってください。",
   "Links must start with https:// and have no spaces.": "リンクは https:// で始まり、空白を含めないでください。",
   "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "VPN がオンになっているようです。Roblox は VPN のアドレスを拒否しやすくなっています。VPN なしで試すか、Roblox と RoALT を VPN の対象から外してください (スプリットトンネリング)。",
-  "The MCP port must be 1024 to 65535.": "MCP のポートは 1024 から 65535 にしてください。"
+  "The MCP port must be 1024 to 65535.": "MCP のポートは 1024 から 65535 にしてください。",
+  "Minimize after must be off (0) or 15 to 3600 seconds.": "最小化までの時間はオフ (0) か 15～3600 秒にしてください。"
 }

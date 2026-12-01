@@ -6,8 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { api, type Profile } from "../../api";
 import type { Limits } from "../../bindings/Limits";
-import { useAccounts, useSetSettings, useSettings } from "../../data";
-import { fmtNum, t, type Key } from "../../i18n";
+import { useAccounts, useDeniedFlags, useSetSettings, useSettings } from "../../data";
+import { fmtList, fmtNum, t, type Key } from "../../i18n";
 import { Button } from "../../ui/Button";
 import { NumberField, Segmented, Switch } from "../../ui/controls";
 import { Icon } from "../../ui/Icon";
@@ -83,10 +83,32 @@ function BackgroundLimits() {
   );
 }
 
+/** The FFlag the render resolution writes. */
+const RESOLUTION_FLAG = "DFIntDebugDynamicRenderKiloPixels";
+
+/** The flags Roblox refused as the newest client started (from its log): they did nothing.
+ * `only`: just that one, for the row that writes it. */
+function DeniedFlagsNote({ only }: { only?: string }) {
+  const flags = (useDeniedFlags().data?.flags ?? []).filter((f) => !only || f === only);
+  if (!flags.length) return null;
+  return (
+    <p className="flex items-start gap-1.5 pt-2 text-xs text-fg-3" role="status">
+      <Icon name="alert" size={14} className="mt-px shrink-0 text-attention" />
+      <span>{only ? t("flags.deniedOne") : t("flags.denied", { flags: fmtList(flags) })}</span>
+    </p>
+  );
+}
+
+/** Under the render resolution: whether Roblox refused it, once it is set. */
+function ResolutionBelow() {
+  const { ctx } = useRow();
+  return ctx.s.renderFlags.resolution === "default" ? null : <DeniedFlagsNote only={RESOLUTION_FLAG} />;
+}
+
 /** Custom FFlags: for every account or each its own; the global ones are edited here. */
 function CustomFlagsRow() {
   return (
-    <SettingRow id="customFlags">
+    <SettingRow id="customFlags" below={<DeniedFlagsNote />}>
       <CustomFlagsControl />
     </SettingRow>
   );
@@ -138,6 +160,7 @@ export const PERFORMANCE_RENDERERS: RowRenderers = {
   fpsCap: FpsRow,
   // The switch, and the size it makes clients while it's on (the manual Tiny keeps using it too).
   tinyOnLaunch: () => <SettingRow id="tinyOnLaunch" below={<TinyBelow />} />,
+  renderResolution: () => <SettingRow id="renderResolution" below={<ResolutionBelow />} />,
   graySky: () => (
     <>
       <h3 className="perf-subhead">{t("performance.stripTitle")}</h3>

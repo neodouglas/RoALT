@@ -446,5 +446,6 @@
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox wymaga weryfikacji, że jesteś człowiekiem, od kilku kont z rzędu. Poczekaj kilka minut.",
   "Links must start with https:// and have no spaces.": "Linki muszą zaczynać się od https:// i nie mogą zawierać spacji.",
   "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Wygląda na to, że VPN jest włączony, a Roblox częściej odrzuca adresy VPN. Spróbuj bez niego albo wyłącz z niego Roblox i RoALT (split tunneling).",
-  "The MCP port must be 1024 to 65535.": "Port MCP musi mieścić się w zakresie od 1024 do 65535."
+  "The MCP port must be 1024 to 65535.": "Port MCP musi mieścić się w zakresie od 1024 do 65535.",
+  "Minimize after must be off (0) or 15 to 3600 seconds.": "Minimalizuj po musi być wyłączone (0) albo wynosić od 15 do 3600 sekund."
 }

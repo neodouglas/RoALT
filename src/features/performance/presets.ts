@@ -9,7 +9,7 @@ export const FACTS_SHOWN = 3;
 
 /** Only Roblox defaults names these: the others leave a user's own memory limits alone. */
 const noThrottle = { mb: 0, cpuCap: 10 };
-const lightest: RenderFlags = { msaa: "x1", texture: "lowest", mode: "default", graySky: false, noGrass: true, lowestFrm: true, pauseVoxelizer: false };
+const lightest: RenderFlags = { msaa: "x1", texture: "lowest", mode: "default", graySky: false, noGrass: true, lowestFrm: true, pauseVoxelizer: false, resolution: "default" };
 /** What leaving Max alts must undo: a profile only changes what it names. */
 const normalWindows = { tinyOnLaunch: false, microWidth: 320, microHeight: 240, fairCap: false };
 

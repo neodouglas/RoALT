@@ -18,6 +18,7 @@ import type { BulkProgress } from "./bindings/BulkProgress";
 import type { BulkRequest } from "./bindings/BulkRequest";
 import type { ClientMetrics } from "./bindings/ClientMetrics";
 import type { SystemUsage } from "./bindings/SystemUsage";
+import type { DeniedFlags } from "./bindings/DeniedFlags";
 import type { Profile } from "./bindings/Profile";
 import type { Benchmark } from "./bindings/Benchmark";
 import type { Specs } from "./bindings/Specs";
@@ -348,6 +349,7 @@ export const api = {
   groupClearOverrides: (id: number) => invoke<number>("group_clear_overrides", { id }),
 
   /** The current performance settings as a profile (JSON text). */
+  flagsDenied: () => invoke<DeniedFlags | null>("flags_denied"),
   performanceProfile: (previewFps: number) => invoke<string>("performance_profile", { previewFps }),
   performanceExport: (path: string, previewFps: number) => invoke<void>("performance_export", { path, previewFps }),
   /** A profile file or text, checked; nothing is saved until it goes through settingsSet. */

@@ -39,6 +39,24 @@ pub struct LogFacts {
     /// `EventWaitResultUpdate` seen: another client set the singleton event. A close request
     /// after it is a replacement; before it, the user's own tray Exit (verify M11).
     signalled: bool,
+    /// The FFlags Roblox refused from `ClientAppSettings.json` (`Denied local configuration
+    /// for: ...`), each once, at most `MAX_DENIED`.
+    pub denied_flags: Vec<String>,
+}
+
+/// What the client logs for a flag off Roblox's allowlist.
+const DENIED: &str = "Denied local configuration for";
+/// Refused flags kept per client: a file holds a few dozen at most.
+const MAX_DENIED: usize = 64;
+
+/// The flag names on a `DENIED` line (pure): words after the marker that look like an FFlag
+/// (`FFlag…`, `DFInt…`, `SFFlag…` and the like: letters, digits and `_`, 4 to 100 characters).
+fn denied_of(line: &str) -> Vec<&str> {
+    let Some(i) = line.find(DENIED) else { return Vec::new() };
+    line[i + DENIED.len()..]
+        .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .filter(|w| (4..=100).contains(&w.len()) && ["F", "DF", "SF"].iter().any(|p| w.starts_with(p) && w[p.len()..].starts_with(|c: char| c.is_ascii_uppercase())))
+        .collect()
 }
 
 /// Mtime slack for `find_log` (clocks and file-time granularity).
@@ -333,6 +351,15 @@ pub fn parse_line(line: &str, facts: &mut LogFacts) {
     // A game's scripts write print, warn and error lines: nothing in them is an event. The real
     // join line is an Output line too, so it only counts while no game is running.
     let tag = first_tag(line);
+    // Logged as the client reads its settings, before any game: nothing else is on that line.
+    if !facts.in_game && line.contains(DENIED) {
+        for flag in denied_of(line) {
+            if facts.denied_flags.len() < MAX_DENIED && !facts.denied_flags.iter().any(|f| f == flag) {
+                facts.denied_flags.push(flag.to_owned());
+            }
+        }
+        return;
+    }
     let joining = line.find(JOINING).filter(|_| matches!(tag, None | Some("FLog::Output")));
     // Whatever its tag: no game's script runs before the game.
     if !facts.in_game && AUTH_FAILED.iter().any(|m| line.contains(m)) {
@@ -477,6 +504,21 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("roalt-logwatch-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    #[test]
+    fn collects_the_flags_roblox_refused() {
+        let f = parsed(&[
+            &line("[FLog::Output] Denied local configuration for: DFIntTaskSchedulerTargetFps"),
+            &line("[FLog::Warning] Denied local configuration for: FFlagDebugX, DFIntDebugDynamicRenderKiloPixels"),
+            &line("[FLog::Output] Denied local configuration for: DFIntTaskSchedulerTargetFps"),
+        ]);
+        assert_eq!(f.denied_flags, ["DFIntTaskSchedulerTargetFps", "FFlagDebugX", "DFIntDebugDynamicRenderKiloPixels"]);
+        assert_eq!(denied_of("Denied local configuration for 'SFFlagY' (value 1)"), ["SFFlagY"]);
+        assert!(denied_of("Denied local configuration for: Foo flag").is_empty(), "words that aren't flags");
+        let mut g = in_game();
+        parse_line(&line("[FLog::Output] Denied local configuration for: FFlagLate"), &mut g);
+        assert!(g.denied_flags.is_empty(), "a game's script can't add any");
     }
 
     #[test]

@@ -69,8 +69,14 @@ fn flags_of(r: &RenderFlags) -> Vec<(&'static str, &'static str)> {
     if r.pause_voxelizer {
         f.push(("DFFlagDebugPauseVoxelizer", "True"));
     }
+    if let Some(k) = r.resolution.kilopixels() {
+        f.push((RESOLUTION, k));
+    }
     f
 }
+
+/// The 3D scene's pixel budget in thousands (`RenderFlags::resolution`).
+const RESOLUTION: &str = "DFIntDebugDynamicRenderKiloPixels";
 
 /// The file's text with `set` set in order (a later one wins) and the user's other flags kept
 /// (pure); None when it isn't a JSON object (it is left alone then). A rendering mode replaces any
@@ -227,6 +233,7 @@ pub fn apply(exe: &Path, set: &[(&str, &str)]) -> Option<Undo> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::RenderResolution;
 
     #[test]
     fn merges_into_the_users_flags() {
@@ -263,6 +270,9 @@ mod tests {
         assert_eq!(has(d, "DFFlagDebugPauseVoxelizer"), None);
         assert_eq!(has(RenderFlags { pause_voxelizer: true, ..d }, "DFFlagDebugPauseVoxelizer"), Some("True"));
         assert_eq!(has(RenderFlags { mode: RenderMode::Vulkan, ..d }, MODES[1]), Some("True"));
+        assert_eq!(has(d, RESOLUTION), None, "Roblox's own by default");
+        assert_eq!(has(RenderFlags { resolution: RenderResolution::P360, ..d }, RESOLUTION), Some("230"));
+        assert_eq!(has(RenderFlags { resolution: RenderResolution::P720, ..d }, RESOLUTION), Some("922"));
 
         // Only one mode: a chosen one replaces the user's own, and none leaves it.
         let own = r#"{"FFlagDebugGraphicsPreferD3D11": "True"}"#;

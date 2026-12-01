@@ -434,5 +434,6 @@
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox vill ha en mänsklig kontroll från flera konton i rad. Vänta några minuter.",
   "Links must start with https:// and have no spaces.": "Länkar måste börja med https:// och får inte innehålla mellanslag.",
   "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Det verkar som att en VPN är på, och Roblox nekar VPN-adresser oftare. Försök utan den, eller undanta Roblox och RoALT från den (delad tunnel).",
-  "The MCP port must be 1024 to 65535.": "MCP-porten måste vara 1024 till 65535."
+  "The MCP port must be 1024 to 65535.": "MCP-porten måste vara 1024 till 65535.",
+  "Minimize after must be off (0) or 15 to 3600 seconds.": "Minimera efter måste vara av (0) eller 15 till 3600 sekunder."
 }

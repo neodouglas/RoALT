@@ -422,5 +422,6 @@
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox 连续要求多个账号进行人机验证。请等待几分钟。",
   "Links must start with https:// and have no spaces.": "链接必须以 https:// 开头且不能有空格。",
   "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "似乎开启了 VPN，而 Roblox 更常拒绝 VPN 地址。请关闭 VPN 再试，或将 Roblox 和 RoALT 排除在 VPN 之外（分离隧道）。",
-  "The MCP port must be 1024 to 65535.": "MCP 端口必须在 1024 到 65535 之间。"
+  "The MCP port must be 1024 to 65535.": "MCP 端口必须在 1024 到 65535 之间。",
+  "Minimize after must be off (0) or 15 to 3600 seconds.": "闲置后最小化必须关闭 (0) 或为 15 到 3600 秒。"
 }

@@ -3806,6 +3806,12 @@ pub fn settings_get(s: State<'_, App>) -> Result<Settings> {
     s.db.settings()
 }
 
+/// The FFlags Roblox refused at the newest client's start; None before a client reached a game.
+#[tauri::command]
+pub fn flags_denied(s: State<'_, App>) -> Option<crate::model::DeniedFlags> {
+    s.tracker.denied_flags().map(|(client_started_at, flags)| crate::model::DeniedFlags { flags, client_started_at })
+}
+
 /// The current performance settings as a profile (JSON), for a file or a share code.
 #[tauri::command]
 pub fn performance_profile(s: State<'_, App>, preview_fps: Option<u32>) -> Result<String> {
@@ -3941,6 +3947,10 @@ pub async fn performance_specs(app: AppHandle) -> Result<crate::performance::Spe
 
 /// The performance part of a settings change, checked and applied to `v` (no side effects): also
 /// what a performance profile is checked with (`performance::parse`).
+/// `Settings.minimize_idle_s`'s range, when on.
+const MINIMIZE_IDLE_MIN: u32 = 15;
+const MINIMIZE_IDLE_MAX: u32 = 3600;
+
 pub(crate) fn apply_performance(v: &mut Settings, patch: &SettingsPatch) -> Result<()> {
     if let Some(f) = patch.fps_cap {
         check_fps(f)?;
@@ -3950,6 +3960,12 @@ pub(crate) fn apply_performance(v: &mut Settings, patch: &SettingsPatch) -> Resu
     if let Some(l) = patch.lighter_rendering { v.lighter_rendering = l }
     if let Some(r) = patch.render_flags { v.render_flags = r }
     if let Some(m) = patch.minimize_on_launch { v.minimize_on_launch = m }
+    if let Some(s) = patch.minimize_idle_s {
+        if s != 0 && !(MINIMIZE_IDLE_MIN..=MINIMIZE_IDLE_MAX).contains(&s) {
+            return Err(AppError::Invalid(tr!("Minimize after must be off (0) or 15 to 3600 seconds.")));
+        }
+        v.minimize_idle_s = s;
+    }
     if let Some(t) = patch.tiny_on_launch { v.tiny_on_launch = t }
     if patch.micro_width.is_some() || patch.micro_height.is_some() {
         let size = (patch.micro_width.unwrap_or(v.micro_width), patch.micro_height.unwrap_or(v.micro_height));

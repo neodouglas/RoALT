@@ -22,6 +22,7 @@ export const qk = {
   serverHistory: (id: number) => ["serverHistory", id] as const,
   metrics: ["metrics"],
   system: ["system"],
+  deniedFlags: ["deniedFlags"],
   bandwidth: ["bandwidth"],
   discord: ["discord"],
   bulk: ["bulk"],
@@ -115,6 +116,9 @@ export const useCrashes = () => useQuery({ queryKey: qk.crashes, queryFn: api.cr
 /** Polled every 2 s while a caller is mounted and the window is visible. */
 export const useMetrics = () =>
   useQuery({ queryKey: qk.metrics, queryFn: api.instancesMetrics, staleTime: 0, refetchInterval: 2000, refetchIntervalInBackground: false });
+/** The FFlags Roblox refused at the newest client's start; checked every 10 s while shown. */
+export const useDeniedFlags = () =>
+  useQuery({ queryKey: qk.deniedFlags, queryFn: api.flagsDenied, refetchInterval: 10_000, refetchIntervalInBackground: false });
 /** How busy the whole PC is; polled like the metrics. */
 export const useSystemUsage = (enabled: boolean) =>
   useQuery({ queryKey: qk.system, queryFn: api.systemUsage, enabled, staleTime: 0, refetchInterval: 2000, refetchIntervalInBackground: false });

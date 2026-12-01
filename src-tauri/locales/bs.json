@@ -446,5 +446,6 @@
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox traži provjeru da ste čovjek od više računa zaredom. Sačekaj nekoliko minuta.",
   "Links must start with https:// and have no spaces.": "Linkovi moraju počinjati s https:// i ne smiju imati razmake.",
   "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Čini se da je VPN uključen, a Roblox češće odbija VPN adrese. Pokušaj bez njega ili izuzmi Roblox i RoALT iz njega (split tunneling).",
-  "The MCP port must be 1024 to 65535.": "MCP port mora biti od 1024 do 65535."
+  "The MCP port must be 1024 to 65535.": "MCP port mora biti od 1024 do 65535.",
+  "Minimize after must be off (0) or 15 to 3600 seconds.": "Minimiziraj nakon mora biti isključeno (0) ili od 15 do 3600 sekundi."
 }

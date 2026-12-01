@@ -434,5 +434,6 @@
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Humihingi ang Roblox ng human check sa ilang account nang sunod-sunod. Maghintay ng ilang minuto.",
   "Links must start with https:// and have no spaces.": "Dapat magsimula sa https:// ang mga link at walang espasyo.",
   "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Mukhang naka-on ang VPN, at mas madalas tanggihan ng Roblox ang mga VPN address. Subukan nang wala ito, o ialis ang Roblox at RoALT dito (split tunneling).",
-  "The MCP port must be 1024 to 65535.": "Dapat 1024 hanggang 65535 ang MCP port."
+  "The MCP port must be 1024 to 65535.": "Dapat 1024 hanggang 65535 ang MCP port.",
+  "Minimize after must be off (0) or 15 to 3600 seconds.": "Ang I-minimize pagkatapos ng ay dapat naka-off (0) o 15 hanggang 3600 segundo."
 }

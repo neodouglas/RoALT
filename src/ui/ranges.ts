@@ -2,6 +2,7 @@
 // `on`: the value a switched-on field starts at.
 export const RANGES = {
   fpsCap: { min: 5, max: 360, on: 60 },
+  minimizeIdleS: { min: 15, max: 3600, on: 60 },
   trimMin: { min: 1, max: 1440, on: 15 },
   memThrottleMb: { min: 512, max: 65_536, on: 4096 },
   memRestartMb: { min: 512, max: 65_536, on: 6144 },

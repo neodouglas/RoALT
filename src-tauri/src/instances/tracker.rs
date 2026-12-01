@@ -86,6 +86,9 @@ pub struct Tracker {
     /// Recent `same_client` answers by (pid, start time) for `window_pid`, which previews and remote
     /// input ask many times a second; never locked together with `inner`.
     client_checks: Mutex<Vec<(u32, Option<u64>, Instant)>>,
+    /// The flags Roblox refused in the newest client that reached a game, with its start
+    /// (`denied_flags`); kept after it ends.
+    last_denied: Mutex<Option<(i64, Vec<String>)>>,
 }
 
 /// One window for the layout: (instance id, pid, window rect, client size the tiny sweep keeps).
@@ -457,6 +460,7 @@ impl Tracker {
             fit_n: AtomicUsize::new(0),
             layout_gen: AtomicUsize::new(0),
             client_checks: Mutex::new(Vec::new()),
+            last_denied: Mutex::new(None),
         }
     }
 
@@ -1014,6 +1018,23 @@ impl Tracker {
         (active, disconnected, given_up)
     }
 
+    /// The FFlags Roblox refused (`LogFacts::denied_flags`) in the newest client that reached a
+    /// game, which read the flags as they are now, and that client's start (Unix ms); None
+    /// before any did. A change is logged.
+    pub fn denied_flags(&self) -> Option<(i64, Vec<String>)> {
+        let newest = self.entries().iter().filter(|e| e.in_game_at.is_some()).max_by_key(|e| e.inst.started_at).map(|e| (e.inst.started_at, e.facts.denied_flags.clone()));
+        let mut last = self.last_denied.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some((at, flags)) = newest
+            && last.as_ref().is_none_or(|(t, _)| at >= *t)
+        {
+            if last.as_ref().is_none_or(|(_, before)| *before != flags) && !flags.is_empty() {
+                log::info!("Roblox refused these FFlags (not on its allowlist): {}", flags.join(", "));
+            }
+            *last = Some((at, flags));
+        }
+        last.clone()
+    }
+
     /// The running clients `limits::plan` lifts, besides the one in front: `runs_free` ones, held
     /// ones and those of the `full_quality` accounts. The restart and close timers skip them too.
     pub fn free(&self, full_quality: &[i64], now: i64) -> Vec<String> {
@@ -1352,6 +1373,18 @@ impl Tracker {
                         });
                     }
                     // Tiny clients stay at their size. One round at a time, off this thread.
+                    let alone: Vec<(u32, bool)> = if v.minimize_idle_s > 0 && !clients.is_empty() {
+                        let front = process::foreground_pid();
+                        let free = s.tracker.free(&super::limits::played(&s), crate::commands::now_ms());
+                        let holding = super::remote_input::holding();
+                        clients
+                            .iter()
+                            .map(|(id, pid, ..)| (*pid, holding || front == Some(*pid) || free.contains(id) || !matches!(process::main_window(*pid), Some((_, false)))))
+                            .collect()
+                    } else {
+                        Vec::new()
+                    };
+                    super::idle::tick(&alone, v.minimize_idle_s);
                     static SWEEPING: AtomicBool = AtomicBool::new(false);
                     if !clients.is_empty() && !SWEEPING.swap(true, Ordering::Relaxed) {
                         let size = (v.micro_width, v.micro_height);
@@ -1364,6 +1397,7 @@ impl Tracker {
                     }
                     // Restarts wait (not reset) while a launch, batch or rejoin runs; the throttle doesn't.
                     if tick.is_multiple_of(10) && !clients.is_empty() {
+                        s.tracker.denied_flags();
                         let mb = |pid, t0| super::metrics::read(pid, t0).map(|r| r.private >> 20);
                         // An account's own profile can set its limit.
                         let profiles = s.db.account_profiles().unwrap_or_default();

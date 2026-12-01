@@ -415,6 +415,10 @@ pub struct Settings {
     /// account is full quality. A hidden client (`instances::window`) stays live while Home shows
     /// it and sleeps otherwise, and comes back from the taskbar or Alt-Tab.
     pub minimize_on_launch: bool,
+    /// Minimize a client again once it has stayed on screen this many seconds without the focus
+    /// (`instances::idle`; 0: off, else 15..=3600). Never a Full quality account's, nor one
+    /// loading, not responding or held.
+    pub minimize_idle_s: u32,
     /// System-wide key combination for Kill all, like "Ctrl+Shift+F12"; "" for none.
     pub panic_hotkey: String,
     /// System-wide keys (`hotkeys`), "" for none: show RoALT or hide it to the tray; tile the
@@ -713,11 +717,49 @@ pub struct RenderFlags {
     pub no_grass: bool,
     pub lowest_frm: bool,
     pub pause_voxelizer: bool,
+    /// How many pixels the 3D scene is drawn with, whatever the window's size
+    /// (`DFIntDebugDynamicRenderKiloPixels`). Roblox may not take it yet: a refused flag shows in
+    /// `denied_flags`.
+    pub resolution: RenderResolution,
 }
 
 impl Default for RenderFlags {
     fn default() -> Self {
-        Self { msaa: Msaa::X1, texture: TextureQuality::Lowest, mode: RenderMode::Default, gray_sky: false, no_grass: true, lowest_frm: true, pause_voxelizer: false }
+        Self {
+            msaa: Msaa::X1,
+            texture: TextureQuality::Lowest,
+            mode: RenderMode::Default,
+            gray_sky: false,
+            no_grass: true,
+            lowest_frm: true,
+            pause_voxelizer: false,
+            resolution: RenderResolution::Default,
+        }
+    }
+}
+
+/// The 3D scene's pixel budget (`RenderFlags::resolution`): 640 × 360, 854 × 480 or 1280 × 720
+/// pixels; `Default` leaves it to Roblox.
+#[derive(Serialize, Deserialize, TS, Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum RenderResolution {
+    #[default]
+    Default,
+    P360,
+    P480,
+    P720,
+}
+
+impl RenderResolution {
+    /// Its pixel count in thousands, as the flag takes it; None for `Default`.
+    pub fn kilopixels(self) -> Option<&'static str> {
+        match self {
+            Self::Default => None,
+            Self::P360 => Some("230"),
+            Self::P480 => Some("410"),
+            Self::P720 => Some("922"),
+        }
     }
 }
 
@@ -1016,6 +1058,7 @@ impl Default for Settings {
             sign_in_watch: true,
             rolimons_values: false,
             minimize_on_launch: false,
+            minimize_idle_s: 0,
 panic_hotkey: String::new(),
 toggle_hotkey: String::new(),
 tile_hotkey: String::new(),
@@ -1142,6 +1185,8 @@ pub struct SettingsPatch {
     pub rolimons_values: Option<bool>,
     #[ts(optional)]
     pub minimize_on_launch: Option<bool>,
+    #[ts(optional)]
+    pub minimize_idle_s: Option<u32>,
     #[ts(optional)]
     pub panic_hotkey: Option<String>,
     #[ts(optional)]
@@ -1568,6 +1613,17 @@ pub struct Limits {
     /// (or its share with `Settings.auto_spread`).
     #[ts(type = "number | null")]
     pub affinity: Option<u64>,
+}
+
+/// The FFlags Roblox refused at the newest client's start (`flags_denied`): not on its
+/// allowlist, so they did nothing.
+#[derive(Serialize, TS, Clone, Debug, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct DeniedFlags {
+    pub flags: Vec<String>,
+    /// That client's start, Unix ms.
+    pub client_started_at: i64,
 }
 
 /// How busy the whole PC is (`system_usage`), sampled at most every 2 s.

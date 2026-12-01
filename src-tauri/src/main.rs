@@ -981,6 +981,7 @@ fn main() {
             commands::backup_export,
             commands::backup_import,
             commands::performance_profile,
+            commands::flags_denied,
             commands::performance_export,
             commands::performance_read,
             commands::performance_parse,

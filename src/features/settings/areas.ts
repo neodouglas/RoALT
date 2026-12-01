@@ -20,7 +20,7 @@ export const AREAS: readonly AreaDef[] = [
     groups: [
       { label: "performance.presets", ids: ["presets", "maxAlts", "balanced", "defaults"], panel: "presets" },
       { label: "performance.bench.title", ids: ["bench"], panel: "bench" },
-      { label: "performance.fineTune", ids: ["fpsCap", "lowGraphics", "lighterRendering", "customFlags", "minimize", "tinyOnLaunch", "mute"] },
+      { label: "performance.fineTune", ids: ["fpsCap", "lowGraphics", "lighterRendering", "customFlags", "minimize", "minimizeIdle", "tinyOnLaunch", "mute"] },
       { label: "performance.section.cpuMemory", ids: ["adaptive", "fairCap", "spread", "trim", "memThrottle", "memRestart"] },
       { label: "performance.section.roalt", ids: ["previewFps"] },
       { label: "performance.section.network", ids: ["bandwidth"] },

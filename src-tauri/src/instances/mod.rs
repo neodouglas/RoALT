@@ -7,6 +7,7 @@ pub(crate) mod audio;
 mod autopsy;
 mod capture;
 pub mod gpu;
+mod idle;
 pub mod limits;
 pub mod logwatch;
 pub mod metrics;
