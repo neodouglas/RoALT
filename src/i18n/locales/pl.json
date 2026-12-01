@@ -2033,5 +2033,22 @@
   "remote.viewPreviews": "Podgląd na żywo dla urządzeń tylko do podglądu",
   "remote.relayConfirmTitle": "Zmienić przekaźnik?",
   "remote.relayConfirmText": "RoALT połączy się z {url}. Własny przekaźnik działa tylko z panelem Remote uruchomionym przez Ciebie: remote.roalt.dev zawsze korzysta z oficjalnego przekaźnika. Używaj tylko przekaźnika, który prowadzisz sam lub któremu ufasz: poznaje on ID tego komputera u siebie i to, kiedy łączą się Twoje urządzenia, ale nigdy danych logowania, których ten komputer używa na oficjalnym przekaźniku. Wcześniej sparowane urządzenia będą offline, dopóki nie wrócisz do poprzedniego.",
-  "remote.relayConfirm": "Zmień przekaźnik"
+  "remote.relayConfirm": "Zmień przekaźnik",
+  "mcp.title": "Asystenci AI (MCP)",
+  "mcp.text": "Pozwól aplikacji AI na tym PC, np. Claude Desktop lub Claude Code, widzieć i sterować RoALT: uruchamiać, zamykać i restartować klienty, czytać logi oraz zmieniać ustawienia, opcje Robloxa i ulubione. Nasłuchuje tylko na tym PC (127.0.0.1) i wymaga tokenu poniżej. Ciasteczka, hasła i sejf nigdy nie są udostępniane.",
+  "mcp.status.off": "Wyłączone. Nic nie nasłuchuje.",
+  "mcp.status.on": "Włączone, nasłuchuje na {url}.",
+  "mcp.status.error": "Nie działa: {why}",
+  "mcp.port": "Port",
+  "mcp.token": "Token",
+  "mcp.show": "Pokaż",
+  "mcp.hide": "Ukryj",
+  "mcp.copied": "Skopiowano.",
+  "mcp.howTo": "Claude Desktop: wklej konfigurację do claude_desktop_config.json (Ustawienia, Deweloper, Edytuj konfigurację) i uruchom go ponownie. Claude Code: uruchom polecenie w terminalu. RoALT musi być otwarty, aby mogły się połączyć.",
+  "mcp.copyDesktop": "Kopiuj konfigurację Claude Desktop",
+  "mcp.copyCode": "Kopiuj polecenie Claude Code",
+  "mcp.newToken": "Nowy token",
+  "mcp.newTokenConfirmTitle": "Utworzyć nowy token?",
+  "mcp.newTokenConfirmText": "Aplikacje AI ustawione z obecnym tokenem przestaną działać, dopóki nie dasz im nowego.",
+  "mcp.newTokenDone": "Utworzono nowy token. Zaktualizuj swoje aplikacje AI."
 }

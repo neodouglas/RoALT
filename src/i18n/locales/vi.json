@@ -1913,5 +1913,22 @@
   "remote.viewPreviews": "Xem trước trực tiếp cho thiết bị chỉ xem",
   "remote.relayConfirmTitle": "Đổi relay?",
   "remote.relayConfirmText": "RoALT sẽ kết nối tới {url}. Relay riêng chỉ hoạt động với bảng điều khiển Remote do bạn tự chạy: remote.roalt.dev luôn dùng relay chính thức. Chỉ dùng relay do bạn tự vận hành hoặc tin tưởng: nó biết ID của PC này ở đó và lúc các thiết bị của bạn kết nối, nhưng không bao giờ biết thông tin xác thực mà PC này dùng trên relay chính thức. Các thiết bị đã ghép đôi sẽ ngoại tuyến cho đến khi bạn đổi lại.",
-  "remote.relayConfirm": "Đổi relay"
+  "remote.relayConfirm": "Đổi relay",
+  "mcp.title": "Trợ lý AI (MCP)",
+  "mcp.text": "Cho phép một ứng dụng AI trên PC này, như Claude Desktop hoặc Claude Code, xem và điều khiển RoALT: mở, đóng và khởi động lại client, đọc nhật ký, thay đổi cài đặt, tùy chọn Roblox và mục yêu thích. Nó chỉ lắng nghe trên PC này (127.0.0.1) và cần token bên dưới. Cookie, mật khẩu và kho bảo mật không bao giờ được chia sẻ.",
+  "mcp.status.off": "Tắt. Không có gì lắng nghe.",
+  "mcp.status.on": "Bật, đang lắng nghe tại {url}.",
+  "mcp.status.error": "Không chạy: {why}",
+  "mcp.port": "Cổng",
+  "mcp.token": "Token",
+  "mcp.show": "Hiện",
+  "mcp.hide": "Ẩn",
+  "mcp.copied": "Đã sao chép.",
+  "mcp.howTo": "Claude Desktop: dán cấu hình vào claude_desktop_config.json (Cài đặt, Nhà phát triển, Sửa cấu hình) rồi khởi động lại. Claude Code: chạy lệnh trong terminal. RoALT phải đang mở để chúng kết nối.",
+  "mcp.copyDesktop": "Sao chép cấu hình Claude Desktop",
+  "mcp.copyCode": "Sao chép lệnh Claude Code",
+  "mcp.newToken": "Token mới",
+  "mcp.newTokenConfirmTitle": "Tạo token mới?",
+  "mcp.newTokenConfirmText": "Các ứng dụng AI dùng token hiện tại sẽ ngừng hoạt động cho đến khi bạn đưa token mới.",
+  "mcp.newTokenDone": "Đã tạo token mới. Hãy cập nhật các ứng dụng AI của bạn."
 }

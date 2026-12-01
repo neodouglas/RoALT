@@ -93,11 +93,13 @@ let settings: Settings = {
   askBrowserLinks: false, customFlags: {}, customFlagsScope: "global", lockPurchases: true, rolimonsValues: false,
   allowPublicNetworks: true, language: "", modsOn: true, modsAck: false, onboarded: false,
   remote: { enabled: false, pcName: "", blockOnPublicNetwork: false, relayUrl: "wss://remote.roalt.dev/ws/remote", allowViewPreviews: true },
+  mcp: { enabled: false, port: 47811 },
 };
 
 let remoteDevices: import("../api").RemoteDevice[] = [];
 let remotePairing: import("../api").RemotePairSession | null = null;
 let remotePaused = false;
+let mcpToken = "";
 
 // Mods: two packs, the top one on; how the last launch went (null: none since start).
 let mods: ModItem[] = [
@@ -1649,6 +1651,18 @@ async function handle(cmd: string, args: Args): Promise<unknown> {
       return args.options?.directory ? "D:\\RoALT data" : "C:\\Users\\you\\Documents\\RoALT-backup-2026-10-01.roalt";
     case "plugin:window|is_maximized":
       return false;
+    case "mcp_status":
+    case "mcp_token_rotate":
+      if (cmd === "mcp_token_rotate" || (settings.mcp.enabled && !mcpToken)) mcpToken = `demo${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+      return {
+        enabled: settings.mcp.enabled,
+        port: settings.mcp.port,
+        running: settings.mcp.enabled,
+        error: null,
+        url: `http://127.0.0.1:${settings.mcp.port}/mcp`,
+        token: mcpToken,
+        exe: "C:\\Users\\you\\AppData\\Local\\Programs\\RoALT\\RoALT.exe",
+      };
     case "remote_status":
       return {
         state: !settings.remote.enabled ? "off" : remoteDevices.length || remotePairing ? "connected" : "idle",

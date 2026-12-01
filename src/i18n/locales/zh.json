@@ -1913,5 +1913,22 @@
   "remote.viewPreviews": "为仅查看设备提供实时预览",
   "remote.relayConfirmTitle": "更换中继？",
   "remote.relayConfirmText": "RoALT 将连接到 {url}。自定义中继只能配合你自己运行的 Remote 控制台使用：remote.roalt.dev 始终使用官方中继。只使用你自己运行或信任的中继：它会知道这台电脑在该中继上的 ID 以及你的设备何时连接，但永远不会知道这台电脑在官方中继上使用的凭据。之前已配对的设备在你切换回去之前会显示离线。",
-  "remote.relayConfirm": "更换中继"
+  "remote.relayConfirm": "更换中继",
+  "mcp.title": "AI 助手 (MCP)",
+  "mcp.text": "让此电脑上的 AI 应用(如 Claude Desktop 或 Claude Code)查看并控制 RoALT:启动、关闭和重启客户端,读取日志,修改设置、Roblox 选项和收藏。它只在此电脑 (127.0.0.1) 上监听,并需要下面的令牌。Cookie、密码和保险库绝不会被共享。",
+  "mcp.status.off": "已关闭。没有在监听。",
+  "mcp.status.on": "已开启,正在 {url} 监听。",
+  "mcp.status.error": "未运行:{why}",
+  "mcp.port": "端口",
+  "mcp.token": "令牌",
+  "mcp.show": "显示",
+  "mcp.hide": "隐藏",
+  "mcp.copied": "已复制。",
+  "mcp.howTo": "Claude Desktop:把配置粘贴到 claude_desktop_config.json(设置、开发者、编辑配置)并重启它。Claude Code:在终端中运行该命令。RoALT 必须保持打开它们才能连接。",
+  "mcp.copyDesktop": "复制 Claude Desktop 配置",
+  "mcp.copyCode": "复制 Claude Code 命令",
+  "mcp.newToken": "新令牌",
+  "mcp.newTokenConfirmTitle": "生成新令牌?",
+  "mcp.newTokenConfirmText": "使用当前令牌的 AI 应用将停止工作,直到你给它们新令牌。",
+  "mcp.newTokenDone": "已生成新令牌。请更新你的 AI 应用。"
 }

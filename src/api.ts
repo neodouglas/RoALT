@@ -77,6 +77,8 @@ import type { RemoteRole } from "./bindings/RemoteRole";
 import type { RemoteSettings } from "./bindings/RemoteSettings";
 import type { RemoteState } from "./bindings/RemoteState";
 import type { RemoteStatus } from "./bindings/RemoteStatus";
+import type { McpSettings } from "./bindings/McpSettings";
+import type { McpStatus } from "./bindings/McpStatus";
 
 export type {
   AccountInfo, AccountPresence, Headshot,
@@ -85,6 +87,7 @@ export type {
   AccountPatch, AccountSummary, AppUpdate, ConflictPolicy, ErrorPayload, Group, GroupInput,
   ImportReport, InstallProgress, MonitorInfo, RpcPreview, Settings, SettingsPatch, VaultMode, VaultStatus,
   RemoteDevice, RemotePairPending, RemotePairSession, RemoteRole, RemoteSettings, RemoteState, RemoteStatus,
+  McpSettings, McpStatus,
 };
 export type { AccountStatus } from "./bindings/AccountStatus";
 export type { NewsItem } from "./bindings/NewsItem";
@@ -415,6 +418,11 @@ export const api = {
     invoke<void>("remote_device_update", { deviceId, label, role }),
   /** Paused: every device is dropped and none connects until resumed, also after a restart. */
   remoteSetPaused: (paused: boolean) => invoke<void>("remote_set_paused", { paused }),
+
+  /** The local MCP server for AI clients (Settings > Remote > AI assistants). */
+  mcpStatus: () => invoke<McpStatus>("mcp_status"),
+  /** A new token: clients set up with the old one stop working. */
+  mcpTokenRotate: () => invoke<McpStatus>("mcp_token_rotate"),
 };
 
 export const events = {

@@ -460,6 +460,45 @@ pub struct Settings {
     pub onboarded: bool,
     /// Opt-in E2EE Remote Dashboard (`https://remote.roalt.dev/`). Off by default.
     pub remote: RemoteSettings,
+    /// Opt-in local MCP server (`mcp`) for AI clients such as Claude. Off by default.
+    pub mcp: McpSettings,
+}
+
+/// The local MCP server (`mcp`): AI clients on this PC control RoALT through it. It listens on
+/// 127.0.0.1 only and wants the token kept in the database (`mcp::TOKEN_KEY`).
+#[derive(Serialize, Deserialize, TS, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", default)]
+#[ts(export)]
+pub struct McpSettings {
+    /// Off by default.
+    pub enabled: bool,
+    /// TCP port on 127.0.0.1, 1024..=65535.
+    pub port: u16,
+}
+
+impl Default for McpSettings {
+    fn default() -> Self {
+        Self { enabled: false, port: 47_811 }
+    }
+}
+
+/// What Settings shows about the local MCP server (`mcp_status`).
+#[derive(Serialize, TS, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct McpStatus {
+    pub enabled: bool,
+    pub port: u16,
+    /// Listening now.
+    pub running: bool,
+    /// Why it isn't, when it should be (the port is taken, ...).
+    pub error: Option<String>,
+    /// `http://127.0.0.1:{port}/mcp`.
+    pub url: String,
+    /// The bearer token AI clients send; "" until the server was first turned on.
+    pub token: String,
+    /// This RoALT.exe, for a client that starts `RoALT.exe --mcp-stdio`.
+    pub exe: String,
 }
 
 /// Opt-in settings for the end-to-end encrypted Remote Dashboard (`remote`).
@@ -998,6 +1037,7 @@ minimize_hotkey: String::new(),
             mods_ack: false,
             onboarded: false,
             remote: RemoteSettings::default(),
+            mcp: McpSettings::default(),
         }
     }
 }
@@ -1144,6 +1184,8 @@ pub struct SettingsPatch {
     pub onboarded: Option<bool>,
     #[ts(optional)]
     pub remote: Option<RemoteSettings>,
+    #[ts(optional)]
+    pub mcp: Option<McpSettings>,
 }
 
 /// What a Roblox log clean-up deleted (`logs_clean`).

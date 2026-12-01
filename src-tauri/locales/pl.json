@@ -445,5 +445,6 @@
   "Remote is paused. Resume it before pairing a device.": "Remote jest wstrzymany. Wznów go przed sparowaniem urządzenia.",
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox wymaga weryfikacji, że jesteś człowiekiem, od kilku kont z rzędu. Poczekaj kilka minut.",
   "Links must start with https:// and have no spaces.": "Linki muszą zaczynać się od https:// i nie mogą zawierać spacji.",
-  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Wygląda na to, że VPN jest włączony, a Roblox częściej odrzuca adresy VPN. Spróbuj bez niego albo wyłącz z niego Roblox i RoALT (split tunneling)."
+  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Wygląda na to, że VPN jest włączony, a Roblox częściej odrzuca adresy VPN. Spróbuj bez niego albo wyłącz z niego Roblox i RoALT (split tunneling).",
+  "The MCP port must be 1024 to 65535.": "Port MCP musi mieścić się w zakresie od 1024 do 65535."
 }

@@ -1973,5 +1973,22 @@
   "remote.viewPreviews": "Vistas previas en vivo para dispositivos de solo ver",
   "remote.relayConfirmTitle": "¿Cambiar el relay?",
   "remote.relayConfirmText": "RoALT se conectará a {url}. Un relay propio solo funciona con un panel de Remote que ejecutes tú: remote.roalt.dev siempre usa el relay oficial. Usa solo un relay que tú administres o en el que confíes: conoce el ID de este PC allí y cuándo se conectan tus dispositivos, pero nunca las credenciales que este PC usa en el relay oficial. Los dispositivos ya emparejados quedan sin conexión hasta que vuelvas al anterior.",
-  "remote.relayConfirm": "Cambiar relay"
+  "remote.relayConfirm": "Cambiar relay",
+  "mcp.title": "Asistentes de IA (MCP)",
+  "mcp.text": "Deja que una app de IA en este PC, como Claude Desktop o Claude Code, vea y controle RoALT: abrir, cerrar y reiniciar clientes, leer registros y cambiar ajustes, opciones de Roblox y favoritos. Solo escucha en este PC (127.0.0.1) y necesita el token de abajo. Las cookies, las contraseñas y la bóveda nunca se comparten.",
+  "mcp.status.off": "Desactivado. Nada escucha.",
+  "mcp.status.on": "Activado, escuchando en {url}.",
+  "mcp.status.error": "No está en marcha: {why}",
+  "mcp.port": "Puerto",
+  "mcp.token": "Token",
+  "mcp.show": "Mostrar",
+  "mcp.hide": "Ocultar",
+  "mcp.copied": "Copiado.",
+  "mcp.howTo": "Claude Desktop: pega la configuración en claude_desktop_config.json (Ajustes, Desarrollador, Editar configuración) y reinícialo. Claude Code: ejecuta el comando en una terminal. RoALT debe estar abierto para que se conecten.",
+  "mcp.copyDesktop": "Copiar configuración de Claude Desktop",
+  "mcp.copyCode": "Copiar comando de Claude Code",
+  "mcp.newToken": "Nuevo token",
+  "mcp.newTokenConfirmTitle": "¿Crear un nuevo token?",
+  "mcp.newTokenConfirmText": "Las apps de IA configuradas con el token actual dejan de funcionar hasta que les des el nuevo.",
+  "mcp.newTokenDone": "Nuevo token creado. Actualiza tus apps de IA."
 }

@@ -3,6 +3,15 @@
 What changed in each RoALT release. Patch releases between these list their commits on
 [GitHub Releases](https://github.com/inspectsoftware/RoALT/releases).
 
+## Unreleased
+
+### New
+
+- **AI assistants (MCP).** Settings › Remote can turn on a local MCP server so Claude Desktop,
+  Claude Code or another AI app on this PC can launch, close and restart clients, read logs, and
+  change settings, Roblox options and favourites. Off by default, 127.0.0.1 only, token required;
+  cookies, passwords and the vault are never exposed. See [docs/MCP.md](docs/MCP.md).
+
 ## 1.5.0 (2026-11-30)
 
 ### New

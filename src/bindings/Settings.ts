@@ -7,6 +7,7 @@ import type { DiscordEvents } from "./DiscordEvents";
 import type { DiscordRpc } from "./DiscordRpc";
 import type { FlagScope } from "./FlagScope";
 import type { Look } from "./Look";
+import type { McpSettings } from "./McpSettings";
 import type { MemThrottle } from "./MemThrottle";
 import type { RemoteSettings } from "./RemoteSettings";
 import type { RenderFlags } from "./RenderFlags";
@@ -289,4 +290,8 @@ onboarded: boolean,
 /**
  * Opt-in E2EE Remote Dashboard (`https://remote.roalt.dev/`). Off by default.
  */
-remote: RemoteSettings, };
+remote: RemoteSettings, 
+/**
+ * Opt-in local MCP server (`mcp`) for AI clients such as Claude. Off by default.
+ */
+mcp: McpSettings, };

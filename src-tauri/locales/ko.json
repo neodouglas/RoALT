@@ -421,5 +421,6 @@
   "Remote is paused. Resume it before pairing a device.": "Remote가 일시 중지되었습니다. 기기를 페어링하기 전에 다시 시작하세요.",
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox가 여러 계정에 연달아 사람 확인을 요구해요. 몇 분 기다리세요.",
   "Links must start with https:// and have no spaces.": "링크는 https://로 시작하고 공백이 없어야 해요.",
-  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "VPN이 켜져 있는 것 같습니다. Roblox는 VPN 주소를 더 자주 거부합니다. VPN 없이 시도하거나 Roblox와 RoALT를 VPN에서 제외하세요(스플릿 터널링)."
+  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "VPN이 켜져 있는 것 같습니다. Roblox는 VPN 주소를 더 자주 거부합니다. VPN 없이 시도하거나 Roblox와 RoALT를 VPN에서 제외하세요(스플릿 터널링).",
+  "The MCP port must be 1024 to 65535.": "MCP 포트는 1024에서 65535 사이여야 합니다."
 }

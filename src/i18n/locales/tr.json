@@ -1973,5 +1973,22 @@
   "remote.viewPreviews": "Yalnızca izleme cihazları için canlı önizleme",
   "remote.relayConfirmTitle": "Aktarıcı değiştirilsin mi?",
   "remote.relayConfirmText": "RoALT {url} adresine bağlanacak. Kendi aktarıcın yalnızca kendin çalıştırdığın bir Remote paneliyle çalışır: remote.roalt.dev her zaman resmi aktarıcıyı kullanır. Yalnızca kendin çalıştırdığın ya da güvendiğin bir aktarıcı kullan: bu bilgisayarın oradaki kimliğini ve cihazlarının ne zaman bağlandığını öğrenir, ama bu bilgisayarın resmi aktarıcıda kullandığı kimlik bilgilerini asla öğrenmez. Önceden eşlenen cihazlar, geri dönene kadar çevrimdışı olur.",
-  "remote.relayConfirm": "Aktarıcıyı değiştir"
+  "remote.relayConfirm": "Aktarıcıyı değiştir",
+  "mcp.title": "Yapay zekâ asistanları (MCP)",
+  "mcp.text": "Bu bilgisayardaki Claude Desktop veya Claude Code gibi bir yapay zekâ uygulamasının RoALT'ı görmesine ve yönetmesine izin verin: istemcileri başlatma, kapatma ve yeniden başlatma, günlükleri okuma, ayarları, Roblox seçeneklerini ve favorileri değiştirme. Yalnızca bu bilgisayarda (127.0.0.1) dinler ve aşağıdaki belirteci ister. Çerezler, şifreler ve kasa asla paylaşılmaz.",
+  "mcp.status.off": "Kapalı. Hiçbir şey dinlemiyor.",
+  "mcp.status.on": "Açık, {url} adresinde dinliyor.",
+  "mcp.status.error": "Çalışmıyor: {why}",
+  "mcp.port": "Bağlantı noktası",
+  "mcp.token": "Belirteç",
+  "mcp.show": "Göster",
+  "mcp.hide": "Gizle",
+  "mcp.copied": "Kopyalandı.",
+  "mcp.howTo": "Claude Desktop: yapılandırmayı claude_desktop_config.json dosyasına yapıştırın (Ayarlar, Geliştirici, Yapılandırmayı düzenle) ve yeniden başlatın. Claude Code: komutu bir terminalde çalıştırın. Bağlanabilmeleri için RoALT açık olmalı.",
+  "mcp.copyDesktop": "Claude Desktop yapılandırmasını kopyala",
+  "mcp.copyCode": "Claude Code komutunu kopyala",
+  "mcp.newToken": "Yeni belirteç",
+  "mcp.newTokenConfirmTitle": "Yeni bir belirteç oluşturulsun mu?",
+  "mcp.newTokenConfirmText": "Mevcut belirteçle kurulan yapay zekâ uygulamaları, onlara yenisini verene kadar çalışmaz.",
+  "mcp.newTokenDone": "Yeni belirteç oluşturuldu. Yapay zekâ uygulamalarınızı güncelleyin."
 }

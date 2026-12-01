@@ -421,5 +421,6 @@
   "Remote is paused. Resume it before pairing a device.": "Remote ถูกหยุดชั่วคราว โปรดเริ่มต่อก่อนจับคู่อุปกรณ์",
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox ต้องการตรวจสอบว่าเป็นมนุษย์จากหลายบัญชีติดต่อกัน รอสักครู่หนึ่ง",
   "Links must start with https:// and have no spaces.": "ลิงก์ต้องขึ้นต้นด้วย https:// และไม่มีช่องว่าง",
-  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "ดูเหมือนว่า VPN เปิดอยู่ และ Roblox ปฏิเสธที่อยู่ VPN บ่อยกว่า ลองโดยไม่ใช้ VPN หรือยกเว้น Roblox และ RoALT ออกจาก VPN (split tunneling)"
+  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "ดูเหมือนว่า VPN เปิดอยู่ และ Roblox ปฏิเสธที่อยู่ VPN บ่อยกว่า ลองโดยไม่ใช้ VPN หรือยกเว้น Roblox และ RoALT ออกจาก VPN (split tunneling)",
+  "The MCP port must be 1024 to 65535.": "พอร์ต MCP ต้องอยู่ระหว่าง 1024 ถึง 65535"
 }

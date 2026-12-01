@@ -1913,5 +1913,22 @@
   "remote.viewPreviews": "Pratinjau langsung untuk perangkat hanya lihat",
   "remote.relayConfirmTitle": "Ganti relay?",
   "remote.relayConfirmText": "RoALT akan terhubung ke {url}. Relay sendiri hanya berfungsi dengan dasbor Remote yang kamu jalankan sendiri: remote.roalt.dev selalu memakai relay resmi. Gunakan hanya relay yang kamu kelola atau percayai: relay itu mengetahui ID PC ini di sana dan kapan perangkatmu terhubung, tetapi tidak pernah kredensial yang dipakai PC ini di relay resmi. Perangkat yang sudah dipasangkan akan offline sampai kamu kembali ke relay sebelumnya.",
-  "remote.relayConfirm": "Ganti relay"
+  "remote.relayConfirm": "Ganti relay",
+  "mcp.title": "Asisten AI (MCP)",
+  "mcp.text": "Izinkan aplikasi AI di PC ini, seperti Claude Desktop atau Claude Code, melihat dan mengendalikan RoALT: membuka, menutup, dan memulai ulang klien, membaca log, serta mengubah pengaturan, opsi Roblox, dan favorit. Hanya mendengarkan di PC ini (127.0.0.1) dan butuh token di bawah. Cookie, kata sandi, dan brankas tidak pernah dibagikan.",
+  "mcp.status.off": "Mati. Tidak ada yang mendengarkan.",
+  "mcp.status.on": "Nyala, mendengarkan di {url}.",
+  "mcp.status.error": "Tidak berjalan: {why}",
+  "mcp.port": "Port",
+  "mcp.token": "Token",
+  "mcp.show": "Tampilkan",
+  "mcp.hide": "Sembunyikan",
+  "mcp.copied": "Disalin.",
+  "mcp.howTo": "Claude Desktop: tempel konfigurasi ke claude_desktop_config.json (Pengaturan, Developer, Edit Config) lalu mulai ulang. Claude Code: jalankan perintahnya di terminal. RoALT harus terbuka agar mereka bisa terhubung.",
+  "mcp.copyDesktop": "Salin konfigurasi Claude Desktop",
+  "mcp.copyCode": "Salin perintah Claude Code",
+  "mcp.newToken": "Token baru",
+  "mcp.newTokenConfirmTitle": "Buat token baru?",
+  "mcp.newTokenConfirmText": "Aplikasi AI yang memakai token saat ini berhenti bekerja sampai kamu memberinya token baru.",
+  "mcp.newTokenDone": "Token baru dibuat. Perbarui aplikasi AI-mu."
 }

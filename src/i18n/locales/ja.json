@@ -1913,5 +1913,22 @@
   "remote.viewPreviews": "表示のみのデバイスへのライブプレビュー",
   "remote.relayConfirmTitle": "リレーを変更しますか？",
   "remote.relayConfirmText": "RoALT は {url} に接続します。独自のリレーは、自分で動かす Remote ダッシュボードでしか使えません。remote.roalt.dev は常に公式リレーを使います。自分で運用しているか信頼できるリレーだけを使ってください。リレーはそこでのこの PC の ID とデバイスが接続するタイミングを知ることができますが、この PC が公式リレーで使う認証情報は知りません。ペアリング済みのデバイスは、元のリレーに戻すまでオフラインになります。",
-  "remote.relayConfirm": "リレーを変更"
+  "remote.relayConfirm": "リレーを変更",
+  "mcp.title": "AIアシスタント (MCP)",
+  "mcp.text": "Claude Desktop や Claude Code など、このPCのAIアプリが RoALT を見て操作できるようにします。クライアントの起動・終了・再起動、ログの閲覧、設定・Robloxオプション・お気に入りの変更ができます。このPC (127.0.0.1) でのみ待ち受け、下のトークンが必要です。Cookie、パスワード、保管庫は共有されません。",
+  "mcp.status.off": "オフ。待ち受けていません。",
+  "mcp.status.on": "オン。{url} で待ち受け中。",
+  "mcp.status.error": "動作していません: {why}",
+  "mcp.port": "ポート",
+  "mcp.token": "トークン",
+  "mcp.show": "表示",
+  "mcp.hide": "隠す",
+  "mcp.copied": "コピーしました。",
+  "mcp.howTo": "Claude Desktop: 設定を claude_desktop_config.json に貼り付け (設定、開発者、設定を編集) 、再起動します。Claude Code: ターミナルでコマンドを実行します。接続するには RoALT が開いている必要があります。",
+  "mcp.copyDesktop": "Claude Desktop の設定をコピー",
+  "mcp.copyCode": "Claude Code のコマンドをコピー",
+  "mcp.newToken": "新しいトークン",
+  "mcp.newTokenConfirmTitle": "新しいトークンを作成しますか?",
+  "mcp.newTokenConfirmText": "今のトークンで設定したAIアプリは、新しいトークンを設定するまで動かなくなります。",
+  "mcp.newTokenDone": "新しいトークンを作成しました。AIアプリを更新してください。"
 }

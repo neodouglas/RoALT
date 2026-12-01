@@ -317,7 +317,7 @@ pub async fn execute(
     }
 }
 
-async fn launch_favourite(app: &AppHandle, favourite_id: i64, account_ids: Vec<i64>, fps_cap: Option<u32>) -> Result<Value, AppError> {
+pub(crate) async fn launch_favourite(app: &AppHandle, favourite_id: i64, account_ids: Vec<i64>, fps_cap: Option<u32>) -> Result<Value, AppError> {
     let s = app.state::<App>();
     let row = s.db.favourites()?.into_iter().find(|f| f.id == favourite_id).ok_or(AppError::NotFound)?;
     let fav = commands::favourite_of(&s, row)?;

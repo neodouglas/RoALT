@@ -616,6 +616,11 @@ impl Tracker {
         self.entries().iter().find(|e| e.inst.id == id).map(|e| e.inst.clone())
     }
 
+    /// The Roblox client log instance `id` is bound to, once found.
+    pub fn log_of(&self, id: &str) -> Option<PathBuf> {
+        self.entries().iter().find(|e| e.inst.id == id).and_then(|e| e.log.clone())
+    }
+
     /// The user asked to close it: its exit is not unexpected (no auto-rejoin, note "Closed").
     /// Returns the process to close, under the same lock: its pid and the start time it was
     /// first seen with (None before that). None once it ended or its process is gone, so a

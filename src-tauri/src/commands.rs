@@ -1400,7 +1400,7 @@ pub async fn debug_tail(s: State<'_, App>, lines: u32) -> Result<Vec<String>> {
 }
 
 /// The last `n` lines of a text file, read from its last 4 MB (pure but for the read).
-fn tail(path: &Path, n: usize) -> Result<Vec<String>> {
+pub(crate) fn tail(path: &Path, n: usize) -> Result<Vec<String>> {
     use std::io::{Read, Seek, SeekFrom};
     const WINDOW: u64 = 4 << 20;
     let mut f = match std::fs::File::open(path) {
@@ -3628,8 +3628,10 @@ pub async fn backup_export(
 }
 
 fn without_remote(mut settings: serde_json::Value) -> serde_json::Value {
+    // Neither is moved by a backup: each PC turns them on itself (the MCP token stays here too).
     if let Some(o) = settings.as_object_mut() {
         o.remove("remote");
+        o.remove("mcp");
     }
     settings
 }
@@ -4192,6 +4194,13 @@ pub(crate) fn set_settings(app: &AppHandle, s: &App, patch: SettingsPatch) -> Re
         r.relay_url = crate::remote::validate_relay_url(&r.relay_url)?;
         v.remote = r;
     }
+    let mcp_changed = patch.mcp.is_some_and(|m| m != v.mcp);
+    if let Some(m) = patch.mcp {
+        if m.port < 1024 {
+            return Err(AppError::Invalid(tr!("The MCP port must be 1024 to 65535.")));
+        }
+        v.mcp = m;
+    }
     // The other global keys, tried before the save: one Windows won't give is refused, and the ones
     // there stay.
     let keys = [(&patch.toggle_hotkey, &mut v.toggle_hotkey), (&patch.tile_hotkey, &mut v.tile_hotkey), (&patch.minimize_hotkey, &mut v.minimize_hotkey)];
@@ -4252,6 +4261,9 @@ pub(crate) fn set_settings(app: &AppHandle, s: &App, patch: SettingsPatch) -> Re
     if remote_changed {
         s.remote.notify_settings_changed();
     }
+    if mcp_changed {
+        crate::mcp::apply(app);
+    }
     Ok(v)
 }
 
@@ -4290,6 +4302,20 @@ pub fn remote_device_update(app: AppHandle, device_id: String, label: Option<Str
 #[tauri::command(async)]
 pub fn remote_set_paused(app: AppHandle, paused: bool) -> Result<()> {
     crate::remote::set_paused(&app, paused)
+}
+
+// ---------- local MCP server ----------
+
+#[tauri::command(async)]
+pub fn mcp_status(app: AppHandle) -> Result<McpStatus> {
+    crate::mcp::status(&app)
+}
+
+/// A new token: AI clients set up with the old one must be given this one.
+#[tauri::command(async)]
+pub fn mcp_token_rotate(app: AppHandle) -> Result<McpStatus> {
+    crate::mcp::rotate_token(&app)?;
+    crate::mcp::status(&app)
 }
 
 // ---------- network ----------

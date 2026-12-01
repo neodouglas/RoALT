@@ -1973,5 +1973,22 @@
   "remote.viewPreviews": "Liveförhandsvisning för enheter med endast visning",
   "remote.relayConfirmTitle": "Byta relä?",
   "remote.relayConfirmText": "RoALT ansluter till {url}. Ett eget relä fungerar bara med en Remote-panel som du kör själv: remote.roalt.dev använder alltid det officiella reläet. Använd bara ett relä som du själv kör eller litar på: det får veta den här datorns ID där och när dina enheter ansluter, men aldrig de uppgifter som datorn använder på det officiella reläet. Enheter som redan är parkopplade är offline tills du byter tillbaka.",
-  "remote.relayConfirm": "Byt relä"
+  "remote.relayConfirm": "Byt relä",
+  "mcp.title": "AI-assistenter (MCP)",
+  "mcp.text": "Låt en AI-app på den här datorn, som Claude Desktop eller Claude Code, se och styra RoALT: starta, stänga och starta om klienter, läsa loggar och ändra inställningar, Roblox-alternativ och favoriter. Den lyssnar bara på den här datorn (127.0.0.1) och kräver token nedan. Cookies, lösenord och valvet delas aldrig.",
+  "mcp.status.off": "Av. Inget lyssnar.",
+  "mcp.status.on": "På, lyssnar på {url}.",
+  "mcp.status.error": "Körs inte: {why}",
+  "mcp.port": "Port",
+  "mcp.token": "Token",
+  "mcp.show": "Visa",
+  "mcp.hide": "Dölj",
+  "mcp.copied": "Kopierat.",
+  "mcp.howTo": "Claude Desktop: klistra in konfigurationen i claude_desktop_config.json (Inställningar, Utvecklare, Redigera konfiguration) och starta om den. Claude Code: kör kommandot i en terminal. RoALT måste vara öppet för att de ska kunna ansluta.",
+  "mcp.copyDesktop": "Kopiera Claude Desktop-konfiguration",
+  "mcp.copyCode": "Kopiera Claude Code-kommando",
+  "mcp.newToken": "Ny token",
+  "mcp.newTokenConfirmTitle": "Skapa en ny token?",
+  "mcp.newTokenConfirmText": "AI-appar som använder nuvarande token slutar fungera tills du ger dem den nya.",
+  "mcp.newTokenDone": "Ny token skapad. Uppdatera dina AI-appar."
 }

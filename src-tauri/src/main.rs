@@ -11,6 +11,7 @@ mod hotkeys;
 mod error;
 mod instances;
 mod launcher;
+mod mcp;
 mod http;
 mod model;
 mod mods;
@@ -596,6 +597,7 @@ fn init(app: &TauriApp, data_dir: &Path, moved_from: Option<&Path>) -> std::resu
     launcher::client_settings::spawn(app.handle().clone());
     discord::spawn(app.handle().clone());
     remote::spawn(app.handle().clone());
+    mcp::apply(app.handle());
     watch::spawn(app.handle().clone());
     rpc::spawn(app.handle().clone());
     launcher::update::spawn(app.handle().clone());
@@ -768,6 +770,11 @@ fn on_window_event(window: &tauri::Window, event: &WindowEvent) {
 }
 
 fn main() {
+    // An AI client's stdio bridge to the running RoALT (`mcp::bridge`): no window, no data.
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == mcp::bridge::ARG) {
+        mcp::bridge::run(&args);
+    }
     watchdog::wait_for_previous();
     webview::clear_webview2_env();
     // Windows' language until the settings are read.
@@ -989,6 +996,8 @@ fn main() {
             commands::remote_device_revoke,
             commands::remote_device_update,
             commands::remote_set_paused,
+            commands::mcp_status,
+            commands::mcp_token_rotate,
         ]))
         .build(tauri::generate_context!())
         .unwrap_or_else(|e| fatal(&tr!("RoALT failed to start: {why}", why = e)))

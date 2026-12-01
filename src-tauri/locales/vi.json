@@ -421,5 +421,6 @@
   "Remote is paused. Resume it before pairing a device.": "Remote đang tạm dừng. Hãy tiếp tục trước khi ghép đôi thiết bị.",
   "Roblox wants human checks from several accounts in a row. Wait a few minutes.": "Roblox muốn xác minh bạn là người ở nhiều tài khoản liên tiếp. Hãy đợi vài phút.",
   "Links must start with https:// and have no spaces.": "Liên kết phải bắt đầu bằng https:// và không có khoảng trắng.",
-  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Có vẻ VPN đang bật, và Roblox từ chối địa chỉ VPN thường xuyên hơn. Hãy thử không dùng VPN, hoặc loại Roblox và RoALT khỏi VPN (split tunneling)."
+  "A VPN seems to be on, and Roblox refuses VPN addresses more often. Try without it, or leave Roblox and RoALT out of it (split tunneling).": "Có vẻ VPN đang bật, và Roblox từ chối địa chỉ VPN thường xuyên hơn. Hãy thử không dùng VPN, hoặc loại Roblox và RoALT khỏi VPN (split tunneling).",
+  "The MCP port must be 1024 to 65535.": "Cổng MCP phải từ 1024 đến 65535."
 }

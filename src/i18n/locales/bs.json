@@ -2033,5 +2033,22 @@
   "remote.viewPreviews": "Pregledi uživo za uređaje samo za pregled",
   "remote.relayConfirmTitle": "Promijeniti relej?",
   "remote.relayConfirmText": "RoALT će se povezati na {url}. Vlastiti relej radi samo s Remote kontrolnom tablom koju sami pokrećete: remote.roalt.dev uvijek koristi službeni relej. Koristite samo relej koji sami vodite ili kojem vjerujete: on saznaje ID ovog računara kod sebe i kada se vaši uređaji povezuju, ali nikad pristupne podatke koje ovaj računar koristi na službenom releju. Ranije upareni uređaji su offline dok se ne vratite na stari relej.",
-  "remote.relayConfirm": "Promijeni relej"
+  "remote.relayConfirm": "Promijeni relej",
+  "mcp.title": "AI asistenti (MCP)",
+  "mcp.text": "Dozvoli AI aplikaciji na ovom PC-ju, poput Claude Desktopa ili Claude Codea, da vidi i upravlja RoALT-om: pokreće, zatvara i ponovo pokreće klijente, čita logove i mijenja postavke, Roblox opcije i favorite. Sluša samo na ovom PC-ju (127.0.0.1) i traži token ispod. Kolačići, lozinke i trezor se nikad ne dijele.",
+  "mcp.status.off": "Isključeno. Ništa ne sluša.",
+  "mcp.status.on": "Uključeno, sluša na {url}.",
+  "mcp.status.error": "Ne radi: {why}",
+  "mcp.port": "Port",
+  "mcp.token": "Token",
+  "mcp.show": "Prikaži",
+  "mcp.hide": "Sakrij",
+  "mcp.copied": "Kopirano.",
+  "mcp.howTo": "Claude Desktop: zalijepi konfiguraciju u claude_desktop_config.json (Postavke, Developer, Uredi konfiguraciju) i ponovo ga pokreni. Claude Code: pokreni komandu u terminalu. RoALT mora biti otvoren da bi se povezali.",
+  "mcp.copyDesktop": "Kopiraj Claude Desktop konfiguraciju",
+  "mcp.copyCode": "Kopiraj Claude Code komandu",
+  "mcp.newToken": "Novi token",
+  "mcp.newTokenConfirmTitle": "Napraviti novi token?",
+  "mcp.newTokenConfirmText": "AI aplikacije podešene s trenutnim tokenom prestaju raditi dok im ne daš novi.",
+  "mcp.newTokenDone": "Novi token napravljen. Ažuriraj svoje AI aplikacije."
 }

@@ -1973,5 +1973,22 @@
   "remote.viewPreviews": "Aperçus en direct pour les appareils en lecture seule",
   "remote.relayConfirmTitle": "Changer de relais ?",
   "remote.relayConfirmText": "RoALT se connectera à {url}. Un relais personnalisé ne fonctionne qu'avec un tableau de bord Remote que vous hébergez vous-même : remote.roalt.dev utilise toujours le relais officiel. N'utilisez qu'un relais que vous gérez ou auquel vous faites confiance : il connaît l'ID de ce PC chez lui et le moment où vos appareils se connectent, mais jamais les identifiants que ce PC utilise sur le relais officiel. Les appareils déjà associés sont hors ligne jusqu'à ce que vous reveniez à l'ancien relais.",
-  "remote.relayConfirm": "Changer de relais"
+  "remote.relayConfirm": "Changer de relais",
+  "mcp.title": "Assistants IA (MCP)",
+  "mcp.text": "Laissez une app d'IA sur ce PC, comme Claude Desktop ou Claude Code, voir et contrôler RoALT : lancer, fermer et redémarrer des clients, lire les journaux et modifier les réglages, les options Roblox et les favoris. Il n'écoute que sur ce PC (127.0.0.1) et demande le jeton ci-dessous. Les cookies, mots de passe et le coffre ne sont jamais partagés.",
+  "mcp.status.off": "Désactivé. Rien n'écoute.",
+  "mcp.status.on": "Activé, à l'écoute sur {url}.",
+  "mcp.status.error": "Ne tourne pas : {why}",
+  "mcp.port": "Port",
+  "mcp.token": "Jeton",
+  "mcp.show": "Afficher",
+  "mcp.hide": "Masquer",
+  "mcp.copied": "Copié.",
+  "mcp.howTo": "Claude Desktop : collez la configuration dans claude_desktop_config.json (Paramètres, Développeur, Modifier la configuration) puis redémarrez-le. Claude Code : lancez la commande dans un terminal. RoALT doit être ouvert pour qu'ils se connectent.",
+  "mcp.copyDesktop": "Copier la config Claude Desktop",
+  "mcp.copyCode": "Copier la commande Claude Code",
+  "mcp.newToken": "Nouveau jeton",
+  "mcp.newTokenConfirmTitle": "Créer un nouveau jeton ?",
+  "mcp.newTokenConfirmText": "Les apps d'IA configurées avec le jeton actuel cessent de fonctionner jusqu'à ce que vous leur donniez le nouveau.",
+  "mcp.newTokenDone": "Nouveau jeton créé. Mettez à jour vos apps d'IA."
 }

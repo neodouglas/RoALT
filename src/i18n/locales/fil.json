@@ -1973,5 +1973,22 @@
   "remote.viewPreviews": "Live na preview para sa mga device na tingin lang",
   "remote.relayConfirmTitle": "Palitan ang relay?",
   "remote.relayConfirmText": "Kokonekta ang RoALT sa {url}. Gumagana lang ang sariling relay sa Remote dashboard na ikaw mismo ang nagpapatakbo: laging opisyal na relay ang gamit ng remote.roalt.dev. Gumamit lang ng relay na ikaw ang nagpapatakbo o pinagkakatiwalaan mo: nalalaman nito ang ID ng PC na ito roon at kung kailan kumokonekta ang mga device mo, pero hindi kailanman ang credentials na gamit ng PC na ito sa opisyal na relay. Magiging offline ang mga device na naipares na hanggang bumalik ka sa dati.",
-  "remote.relayConfirm": "Palitan ang relay"
+  "remote.relayConfirm": "Palitan ang relay",
+  "mcp.title": "Mga AI assistant (MCP)",
+  "mcp.text": "Hayaang makita at kontrolin ng isang AI app sa PC na ito, gaya ng Claude Desktop o Claude Code, ang RoALT: magbukas, magsara at mag-restart ng mga client, magbasa ng logs, at magpalit ng settings, Roblox options at favorites. Nakikinig lang ito sa PC na ito (127.0.0.1) at kailangan ang token sa ibaba. Hindi kailanman ibinabahagi ang cookies, passwords at vault.",
+  "mcp.status.off": "Naka-off. Walang nakikinig.",
+  "mcp.status.on": "Naka-on, nakikinig sa {url}.",
+  "mcp.status.error": "Hindi tumatakbo: {why}",
+  "mcp.port": "Port",
+  "mcp.token": "Token",
+  "mcp.show": "Ipakita",
+  "mcp.hide": "Itago",
+  "mcp.copied": "Nakopya.",
+  "mcp.howTo": "Claude Desktop: i-paste ang config sa claude_desktop_config.json (Settings, Developer, Edit Config) at i-restart ito. Claude Code: patakbuhin ang command sa terminal. Dapat bukas ang RoALT para makakonekta sila.",
+  "mcp.copyDesktop": "Kopyahin ang config ng Claude Desktop",
+  "mcp.copyCode": "Kopyahin ang command ng Claude Code",
+  "mcp.newToken": "Bagong token",
+  "mcp.newTokenConfirmTitle": "Gumawa ng bagong token?",
+  "mcp.newTokenConfirmText": "Titigil gumana ang mga AI app na naka-set sa kasalukuyang token hanggang ibigay mo sa kanila ang bago.",
+  "mcp.newTokenDone": "Nakagawa ng bagong token. I-update ang iyong mga AI app."
 }
